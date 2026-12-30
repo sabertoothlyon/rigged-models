@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rigged Models Library — CC0 Grab3D, phone-ready</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#050911;color:#dff6ff;font-family:Rajdhani,system-ui,sans-serif}
+canvas{display:block}
+#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:3;background:rgba(5,15,26,.86);border:1px solid rgba(0,240,255,.4);border-left:3px solid #ffaa00;padding:7px 10px;max-width:76vw;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+h1{font-family:Orbitron,system-ui,sans-serif;font-size:15px;margin:0;letter-spacing:.06em;color:#fff}
+#sub{font-size:12px;color:#9fd8e8;line-height:1.35}
+#name{font-size:17px;font-weight:700;color:#ffaa00}
+button{background:#0a1c2e;color:#dff6ff;border:1px solid rgba(0,240,255,.45);padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+button.on{background:#ffaa00;color:#111;border-color:#ffaa00;font-weight:700}
+#bar{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#anims{display:flex;gap:6px;flex-wrap:wrap}
+#drawer{position:absolute;inset:auto 0 0 0;z-index:4;background:rgba(4,12,22,.96);border-top:2px solid #00f0ff;max-height:72dvh;display:none;flex-direction:column;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#drawer.open{display:flex}
+#tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#q{flex:1;min-width:140px;background:#0a1c2e;border:1px solid rgba(0,240,255,.45);color:#fff;padding:8px;font:inherit}
+#grid{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:min-content;gap:8px}
+.card{background:#0a1c2e;border:1px solid rgba(0,240,255,.25);padding:6px;text-align:left;min-height:0}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#123}
+.card b{display:block;font-size:13px;line-height:1.15;margin-top:5px;color:#fff}
+.card span{font-size:11px;color:#9fd8e8}
+.card.sel{border-color:#ffaa00;outline:1px solid #ffaa00}
+#toast{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:5;background:rgba(5,15,26,.9);border:1px solid #ffaa00;color:#ffe2ae;padding:7px 10px;font-size:13px;display:none;max-width:60vw}
+a{color:#00f0ff}
+</style></head><body>
+<div id="hud"><h1>RIGGED MODELS LIBRARY</h1><div id="name">Loading…</div><div id="sub">CC0 Grab3D models, decimated for phone (~24k tris). Drag to orbit, pinch/scroll to zoom.</div></div>
+<div id="toast"></div>
+<div id="bar">
+ <button id="browse">☰ Models</button><span id="anims"></span>
+ <button id="spin" class="on">⟳ Spin</button><button id="copy">⧉ Pull URL</button>
+ <a id="dl" href="#" download><button>⬇ GLB</button></a>
+</div>
+<div id="drawer">
+ <div id="tools"><input id="q" type="search" placeholder="Search 70 models…">
+ <button data-g="all" class="chip on">All</button><button data-g="animals" class="chip">Animals</button>
+ <button data-g="characters" class="chip">Characters</button><button data-g="dinosaurs" class="chip">Dinosaurs</button>
+ <button data-g="hawaiian-ocean" class="chip">Hawaiian Ocean</button><button data-g="pirate" class="chip">Pirate</button>
+ <button id="close">✕ Close</button></div>
+ <div id="grid"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x071626);
+scene.fog=new THREE.Fog(0x071626,18,42);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.01,200);
+scene.add(new THREE.HemisphereLight(0xcfefff,0x24301f,1.15));
+const sun=new THREE.DirectionalLight(0xfff2d8,2.4);sun.position.set(4,7,5);scene.add(sun);
+const rim=new THREE.DirectionalLight(0x00c8ff,1.1);rim.position.set(-5,3,-6);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(7,48),new THREE.MeshStandardMaterial({color:0x10283a,roughness:.95}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.45,2.55,64),new THREE.MeshBasicMaterial({color:0xffaa00,side:THREE.DoubleSide}));
+ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
+let manifest,current=null,model=null,mixer=null,actions={},active=null;
+let yaw=.6,pitch=.32,dist=7,target=new THREE.Vector3(0,1,0),spin=true;
+const loader=new GLTFLoader();
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function frame(obj){
+ // geometry bounds (Box3.setFromObject is wrong for skinned meshes here)
+ const box=new THREE.Box3();obj.updateMatrixWorld(true);
+ obj.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();
+   box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});
+ const size=box.getSize(new THREE.Vector3());
+ const max=Math.max(size.x,size.y,size.z)||1, s=3.4/max; obj.scale.setScalar(s);
+ const c=box.getCenter(new THREE.Vector3());
+ obj.position.set(-c.x*s,-box.min.y*s,-c.z*s);
+ target.set(0,Math.min(1.9,size.y*s*.52),0);
+ const vfov=THREE.MathUtils.degToRad(camera.fov/2),hfov=Math.atan(Math.tan(vfov)*camera.aspect);
+ dist=Math.max(4.2,(3.4/2)/Math.tan(Math.min(vfov,hfov))*1.12);
+}
+function play(name){
+ if(!mixer)return;
+ for(const[k,a]of Object.entries(actions)){if(k!==name)a.fadeOut(.18)}
+ const a=actions[name];if(!a)return;a.reset().fadeIn(.18).play();active=name;
+ document.querySelectorAll('#anims button').forEach(b=>b.classList.toggle('on',b.dataset.clip===name));
+}
+async function load(m){
+ current=m;$('name').textContent=m.name;
+ $('sub').textContent=`${m.group.replace(/-/g,' ')} · ${m.rigged?m.joints+' joints · '+m.animations.join('/'):'static'} · ${(m.triangles/1000).toFixed(1)}k tris · ${(m.bytes/1048576).toFixed(2)} MB · CC0`;
+ $('dl').href=m.file;
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.slug===m.slug));
+ history.replaceState(null,'','?model='+m.slug);
+ if(model){scene.remove(model);model=null;mixer=null;actions={}}
+ $('anims').innerHTML='';
+ const gltf=await loader.loadAsync(m.file);model=gltf.scene;frame(model);scene.add(model);
+ if(gltf.animations.length){
+  mixer=new THREE.AnimationMixer(model);
+  for(const clip of gltf.animations){
+   actions[clip.name]=mixer.clipAction(clip);
+   const b=document.createElement('button');b.textContent=clip.name;b.dataset.clip=clip.name;
+   b.onclick=()=>play(clip.name);$('anims').appendChild(b);
+  }
+  play(actions.idle?'idle':gltf.animations[0].name);
+ }
+}
+function renderGrid(){
+ const q=$('q').value.toLowerCase(),g=document.querySelector('.chip.on').dataset.g;
+ $('grid').innerHTML='';
+ for(const m of manifest.models){
+  if(g!=='all'&&m.group!==g)continue;
+  if(q&&!(m.name+' '+m.slug+' '+m.group).toLowerCase().includes(q))continue;
+  const b=document.createElement('button');b.className='card'+(current&&current.slug===m.slug?' sel':'');b.dataset.slug=m.slug;
+  b.innerHTML=`<img loading="lazy" src="${m.thumb}" alt=""><b>${m.name}</b><span>${m.rigged?'🦴 '+m.animations.length+' clips':'static'} · ${(m.bytes/1048576).toFixed(1)} MB</span>`;
+  b.onclick=()=>{$('drawer').classList.remove('open');load(m)};
+  $('grid').appendChild(b);
+ }
+}
+manifest=await (await fetch('manifest.json')).json();
+renderGrid();
+const start=new URLSearchParams(location.search).get('model');
+await load(manifest.models.find(m=>m.slug===start)||manifest.models.find(m=>m.slug==='arabian-horse')||manifest.models[0]);
+$('browse').onclick=()=>{$('drawer').classList.toggle('open');renderGrid()};
+$('close').onclick=()=>$('drawer').classList.remove('open');
+$('q').oninput=renderGrid;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderGrid()});
+$('spin').onclick=e=>{spin=!spin;e.target.classList.toggle('on',spin)};
+$('copy').onclick=async()=>{const u=new URL(current.file,location.href).href;
+ try{await navigator.clipboard.writeText(u);toast('Pull URL copied: '+u)}catch{toast(u)}};
+// orbit: drag + pinch + wheel
+const ptrs=new Map();let lastPinch=0;
+renderer.domElement.style.touchAction='none';
+renderer.domElement.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(!ptrs.has(e.pointerId))return;const[px,py]=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptrs.size===1){yaw-=(e.clientX-px)*.008;pitch=Math.max(-.2,Math.min(1.25,pitch+(e.clientY-py)*.006))}
+ else if(ptrs.size===2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  if(lastPinch)dist=Math.max(2.6,Math.min(16,dist*lastPinch/d));lastPinch=d}
+});
+const up=e=>{ptrs.delete(e.pointerId);lastPinch=0};
+renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',up);
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(2.6,Math.min(16,dist*(1+Math.sign(e.deltaY)*.09)))},{passive:false});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+ const dt=Math.min(clock.getDelta(),.05);
+ if(spin&&ptrs.size===0)yaw+=dt*.35;
+ if(mixer)mixer.update(dt);
+ camera.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z+Math.cos(yaw)*Math.cos(pitch)*dist);
+ camera.lookAt(target);renderer.render(scene,camera);
+});
+</script></body></html>
