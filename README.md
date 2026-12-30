@@ -8,6 +8,8 @@ CC BY 3.0, Fan Art / non-commercial).
 
 **Live viewer:** https://sabertoothlyon.github.io/rigged-models/
 
+**Rigged showcase:** https://sabertoothlyon.github.io/rigged-models/showcase.html — gallery of the procedural rig families (prehistoric, flora-test wildlife, Paleo Seas, Blender 20-bone raptor GLB viewer, Kualoa herds) with rig types and 15-term animation checklists, plus this library.
+
 ## What's inside (79 models, all rigged)
 
 | Group | Count | Notes |
