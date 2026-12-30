@@ -6,7 +6,7 @@
   "source": "Grab3D (https://grab3d.com) \u2014 CC0, no attribution required",
   "notes": "Phone-ready decimations (~24k triangles, 1024px base color / 512px normal+roughness). Every model is rigged: Grab3D rigged set keeps its skeleton + clips; dinosaurs/ocean/pirate models were auto-rigged in-repo (tools/rig_static.py) with procedural clips. Pull any model by its pullUrl or relative file path.",
   "count": 70,
-  "totalBytes": 109626944,
+  "totalBytes": 110143644,
   "models": [
     {
       "slug": "alpaca",
@@ -1048,8 +1048,8 @@
       "category": "creatures",
       "file": "models/brachiosaurus.glb",
       "thumb": "thumbs/brachiosaurus.webp",
-      "bytes": 1514080,
-      "sha256": "c06dae823c90ed01fb3ccfea5610cebbfc2b6fc868ad37d803f31decb6786900",
+      "bytes": 1522480,
+      "sha256": "15c8699e51eda9c50a210f06aef20cb425c1a970d45744898b618c049b810632",
       "triangles": 24000,
       "vertices": 18834,
       "sourceTriangles": 181914,
@@ -1059,6 +1059,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1089,8 +1090,8 @@
       "category": "creatures",
       "file": "models/plesiosaur.glb",
       "thumb": "thumbs/plesiosaur.webp",
-      "bytes": 1394468,
-      "sha256": "db1a1f34bf17ae4e9a3e1c0533230e550484b03adbf4620eb6430e6803b218eb",
+      "bytes": 1432312,
+      "sha256": "0529ba3bf5606d6c2a978b2ff1546d21788ea439c701bf7ada0fc4fb09433909",
       "triangles": 24000,
       "vertices": 17151,
       "sourceTriangles": 164954,
@@ -1098,6 +1099,9 @@
       "joints": 20,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast",
         "roar"
@@ -1130,8 +1134,8 @@
       "category": "creatures",
       "file": "models/pterodactyl.glb",
       "thumb": "thumbs/pterodactyl.webp",
-      "bytes": 1590196,
-      "sha256": "46fdfc0fe6c716e66eae333cde3493b1bdda326db74a18789047c5e1e2045489",
+      "bytes": 1605936,
+      "sha256": "c7eff640e3d8e3dd4e7c5bc9428e9260a6f6c24571ea284c0a45e917f413dd7d",
       "triangles": 24000,
       "vertices": 20134,
       "sourceTriangles": 580692,
@@ -1140,6 +1144,8 @@
       "animations": [
         "idle",
         "walk",
+        "run",
+        "sniff",
         "fly",
         "squawk"
       ],
@@ -1171,8 +1177,8 @@
       "category": "creatures",
       "file": "models/realistic-t-rex.glb",
       "thumb": "thumbs/realistic-t-rex.webp",
-      "bytes": 1594976,
-      "sha256": "e0dc8a2cc2ebdc59080d624502912c6e6c84832e49632cca89db55b7ea27b4d8",
+      "bytes": 1604124,
+      "sha256": "a95f9fc4f1a2b94307f3524a200d3fc4a47dbb0df4465b96f0ad49c6bd4ecaf8",
       "triangles": 23998,
       "vertices": 19149,
       "sourceTriangles": 800000,
@@ -1182,6 +1188,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1212,8 +1219,8 @@
       "category": "creatures",
       "file": "models/spinosaurus.glb",
       "thumb": "thumbs/spinosaurus.webp",
-      "bytes": 1636564,
-      "sha256": "db3745cfe57fecbf95b41a13620a9a2a08bd5807aa63f1424653fb72e7c4c0f3",
+      "bytes": 1643472,
+      "sha256": "bcb02b3c8b29307751fbb722a25cb4c617db5b94d2b711407bc43e9f34f8d50b",
       "triangles": 23994,
       "vertices": 19531,
       "sourceTriangles": 305458,
@@ -1223,6 +1230,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1253,8 +1261,8 @@
       "category": "creatures",
       "file": "models/stegosaurus.glb",
       "thumb": "thumbs/stegosaurus.webp",
-      "bytes": 1554008,
-      "sha256": "bd606a1e7602ea9d8658191e61e4f12b0f17d0f88f52896f866a375b01e6f493",
+      "bytes": 1560916,
+      "sha256": "128e1f7b143cca6f29cf6896a17223c80351381abb6ca5edfb243202776b10b4",
       "triangles": 23999,
       "vertices": 19455,
       "sourceTriangles": 375857,
@@ -1264,6 +1272,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1294,8 +1303,8 @@
       "category": "creatures",
       "file": "models/triceratops.glb",
       "thumb": "thumbs/triceratops.webp",
-      "bytes": 1576272,
-      "sha256": "777c179d68cfd10055064bf88dd01dd6a4547f186012970e4e8e9ac44d020a80",
+      "bytes": 1583180,
+      "sha256": "b786dc62f9a948fb752e53c1f9d344e0d99fc2b0c6a265e795657081c7814a51",
       "triangles": 24000,
       "vertices": 18719,
       "sourceTriangles": 469058,
@@ -1305,6 +1314,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1335,8 +1345,8 @@
       "category": "creatures",
       "file": "models/velociraptor.glb",
       "thumb": "thumbs/velociraptor.webp",
-      "bytes": 2233680,
-      "sha256": "5cdfc60a94c47d5bb676b4b704b0b4de6d06a607e57f747efea72af7a3e5f053",
+      "bytes": 2242828,
+      "sha256": "323765654cdbf764570130096be2d97600b5045981bc624a1404482996f55882",
       "triangles": 24000,
       "vertices": 28372,
       "sourceTriangles": 800000,
@@ -1346,6 +1356,7 @@
         "idle",
         "walk",
         "run",
+        "sniff",
         "roar"
       ],
       "dimensionsMeters": [
@@ -1376,8 +1387,8 @@
       "category": "animals",
       "file": "models/lobster.glb",
       "thumb": "thumbs/lobster.webp",
-      "bytes": 1830356,
-      "sha256": "8a654d1864e447c90a6b4b4e99713e54274630bdc2fea0851ee48cf9856209ee",
+      "bytes": 1851176,
+      "sha256": "9ed9295146104f98e1856efac633ee2ad159753e588c714e7e348a2766f69197",
       "triangles": 24000,
       "vertices": 22365,
       "sourceTriangles": 720438,
@@ -1386,6 +1397,8 @@
       "animations": [
         "idle",
         "walk",
+        "run",
+        "sniff",
         "snap"
       ],
       "dimensionsMeters": [
@@ -1416,8 +1429,8 @@
       "category": "animals",
       "file": "models/dolphin.glb",
       "thumb": "thumbs/dolphin.webp",
-      "bytes": 1318736,
-      "sha256": "84325d8f9334c17d7138dbd4fe43981bd594fbf608370a97a3e90b088b53ff06",
+      "bytes": 1346056,
+      "sha256": "26be0f8a4596b7c1c67630393da97634b7e5cb9416c211e5d4c5fd6c4997ead1",
       "triangles": 24000,
       "vertices": 17264,
       "sourceTriangles": 71906,
@@ -1425,6 +1438,9 @@
       "joints": 14,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -1495,8 +1511,8 @@
       "category": "animals",
       "file": "models/clownfish.glb",
       "thumb": "thumbs/clownfish.webp",
-      "bytes": 1447692,
-      "sha256": "c52e3e918e4328ba946ee7cbd5887719d83e4b3bdae66d00a38e8e2e23a17eb1",
+      "bytes": 1475012,
+      "sha256": "92d8f99a136592afcc750319285323298ad51e61ff746995d2a381db293d417e",
       "triangles": 24000,
       "vertices": 19140,
       "sourceTriangles": 517626,
@@ -1504,6 +1520,9 @@
       "joints": 14,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -1574,8 +1593,8 @@
       "category": "animals",
       "file": "models/great-white-shark.glb",
       "thumb": "thumbs/great-white-shark.webp",
-      "bytes": 1496748,
-      "sha256": "8529f9b5b699184e18556486038ad3f13d615e20e5b4119075fdba8072e72b34",
+      "bytes": 1524068,
+      "sha256": "c4a1dbdd18f50563e1b5388fbd095c7166c12693efda54a5a8e069bfa5d1c855",
       "triangles": 23996,
       "vertices": 19089,
       "sourceTriangles": 166988,
@@ -1583,6 +1602,9 @@
       "joints": 14,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -1614,8 +1636,8 @@
       "category": "animals",
       "file": "models/seal.glb",
       "thumb": "thumbs/seal.webp",
-      "bytes": 1395972,
-      "sha256": "14bfc776b4349ca394066bc2a0f0ae7c2c83c1f2a92a9e4bd9ca0faf6defe229",
+      "bytes": 1429764,
+      "sha256": "3738579abb27bf808df062d815e576909c308c9448efdd8d3f1a90b998d626df",
       "triangles": 24000,
       "vertices": 16854,
       "sourceTriangles": 141158,
@@ -1623,6 +1645,9 @@
       "joints": 18,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -1654,8 +1679,8 @@
       "category": "animals",
       "file": "models/humpback-whale.glb",
       "thumb": "thumbs/humpback-whale.webp",
-      "bytes": 1555256,
-      "sha256": "1596d62985a5c1dfcead77344420c0832cfa02c62ba0d27ba7b1feaf40534620",
+      "bytes": 1582572,
+      "sha256": "a535b7b98fe367a23cc88f76affcc149b010a8493aab86df74f535f28d009857",
       "triangles": 24000,
       "vertices": 18656,
       "sourceTriangles": 219982,
@@ -1663,6 +1688,9 @@
       "joints": 14,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -1694,8 +1722,8 @@
       "category": "animals",
       "file": "models/jellyfish.glb",
       "thumb": "thumbs/jellyfish.webp",
-      "bytes": 1688528,
-      "sha256": "b70ec4523ef0c618364daa43f5edb4adaf552c505660c42720774a88e2320841",
+      "bytes": 1749376,
+      "sha256": "fbd323a91fc8d910fa67729e5e72b48f853b20e8b090f450f8866a3e82fb94ea",
       "triangles": 24000,
       "vertices": 22585,
       "sourceTriangles": 800000,
@@ -1703,6 +1731,9 @@
       "joints": 26,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "pulse",
         "swim"
       ],
@@ -1734,8 +1765,8 @@
       "category": "creatures",
       "file": "models/kraken.glb",
       "thumb": "thumbs/kraken.webp",
-      "bytes": 1645932,
-      "sha256": "b85f446b32d5aab52cb477952a06918708c6992162b4c4213980e32b3ae0e212",
+      "bytes": 1705548,
+      "sha256": "6299133709d8598df59f65c03905964aec36fa6e33087624ea4514e317a0552e",
       "triangles": 23996,
       "vertices": 20029,
       "sourceTriangles": 800000,
@@ -1743,6 +1774,9 @@
       "joints": 26,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "reach"
       ],
@@ -1774,8 +1808,8 @@
       "category": "animals",
       "file": "models/octopus.glb",
       "thumb": "thumbs/octopus.webp",
-      "bytes": 1498976,
-      "sha256": "c3a29fbb59d8b35ed0901f79f9badf0d7d6d8c4b6e5dad054878bc2ea220bacb",
+      "bytes": 1558596,
+      "sha256": "161b9f2d35d7706150cbd454b68eb2b811200ef2dab97579490cabecac28df51",
       "triangles": 23998,
       "vertices": 18266,
       "sourceTriangles": 800000,
@@ -1783,6 +1817,9 @@
       "joints": 26,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "reach"
       ],
@@ -1853,8 +1890,8 @@
       "category": "animals",
       "file": "models/crab.glb",
       "thumb": "thumbs/crab.webp",
-      "bytes": 1621996,
-      "sha256": "79d992c5f975c9824aa580ec31ce84d7f9d0c81176590e79b5401b6e877c3266",
+      "bytes": 1642820,
+      "sha256": "f4270b49ab55e43f41119aec693b63193ddac5d7cf9b99ef75236564911975b3",
       "triangles": 23998,
       "vertices": 20145,
       "sourceTriangles": 800000,
@@ -1863,6 +1900,8 @@
       "animations": [
         "idle",
         "walk",
+        "run",
+        "sniff",
         "snap"
       ],
       "dimensionsMeters": [
@@ -1893,8 +1932,8 @@
       "category": "animals",
       "file": "models/sea-turtle.glb",
       "thumb": "thumbs/sea-turtle.webp",
-      "bytes": 1532648,
-      "sha256": "5a24f4b73db8b6df8f0e13aa42ff32a19e2874984362abcfa04b1ea0ecfb49db",
+      "bytes": 1566440,
+      "sha256": "b3efe8bd8d34145260101c9d3030f57748735cd16ba0c6dcd8d130bf81854208",
       "triangles": 24000,
       "vertices": 17467,
       "sourceTriangles": 778786,
@@ -1902,6 +1941,9 @@
       "joints": 18,
       "animations": [
         "idle",
+        "walk",
+        "run",
+        "sniff",
         "swim",
         "swim-fast"
       ],
@@ -2206,8 +2248,8 @@
       "category": "animals",
       "file": "models/parrot.glb",
       "thumb": "thumbs/parrot.webp",
-      "bytes": 1745028,
-      "sha256": "f0c9960cc3472ff8d31aebb747deb2193813b2b493789e0b578a199b82188782",
+      "bytes": 1762136,
+      "sha256": "966a7dc4e831caaf97e17471dc8fc25fc300cb8a5cab185a59a2840a32d88cce",
       "triangles": 23997,
       "vertices": 22688,
       "sourceTriangles": 799999,
@@ -2216,6 +2258,8 @@
       "animations": [
         "idle",
         "walk",
+        "run",
+        "sniff",
         "fly",
         "squawk"
       ],

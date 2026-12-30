@@ -220,6 +220,14 @@ def biped(slug, ctx, prm):
                     R[f"forearm.{s}"] = [("x", -18*k)]
                     R[f"thigh.{s}"] = [("x", 4*k)]
                 return R, (0, .01*k, 0), {}
+            if kind == "sniff":
+                k = .5 + .5*math.sin(ph)
+                R["spine"] = [("x", 7*k)]; R["chest"] = [("x", 8*k)]
+                R["neck"] = [("x", 16*k)]; R["head"] = [("x", 12*k), ("y", S(ph*2, 6))]
+                R["jaw"] = [("x", 4 + 5*max(0, math.sin(ph*3)))]
+                for i in range(4): R[f"tail{i+1}"] = [("y", S(ph, 5, -i*.55))]
+                for s2 in "LR": R[f"upperarm.{s2}"] = [("x", S(ph, 4))]
+                return R, (0, -.012*k, .01*k), {}
             run = kind == "run"; amp = 40 if run else 25
             R["root"] = [("x", (-6 if run else -2) + S(ph*2, 2.2)), ("z", S(ph, 3.2))]
             R["spine"] = [("y", S(ph, 4))]; R["chest"] = [("y", S(ph, -5)), ("x", S(ph*2, 1.8, .5))]
@@ -237,7 +245,8 @@ def biped(slug, ctx, prm):
             return R, (0, (.028 if run else .015)*math.sin(ph*2+.6), 0), {}
         return f
     clips = [("idle", 2.4, 33, pose("idle")), ("walk", 1.1, 25, pose("walk")),
-             ("run", .65, 25, pose("run")), ("roar", 2.0, 33, pose("roar"))]
+             ("run", .65, 25, pose("run")), ("sniff", 2.2, 33, pose("sniff")),
+             ("roar", 2.0, 33, pose("roar"))]
     return r, mask, clips, {}
 
 def quadruped(slug, ctx, prm):
@@ -295,6 +304,14 @@ def quadruped(slug, ctx, prm):
                 R["head"] = [("x", -8*k)]; R["jaw"] = [("x", 30*k+3)]
                 for i in range(4): R[f"tail{i+1}"] = [("y", S(ph, 6, -i*.5))]
                 return R, (0, .008*k, 0), {}
+            if kind == "sniff":
+                k = .5 + .5*math.sin(ph)
+                R["chest"] = [("x", 5*k)]
+                for kk in range(nneck): R[f"neck{kk+1}"] = [("x", 13*k), ("y", S(ph*2, 3, -kk))]
+                R["head"] = [("x", 10*k), ("y", S(ph*2, 5))]
+                R["jaw"] = [("x", 4 + 5*max(0, math.sin(ph*3)))]
+                for i in range(4): R[f"tail{i+1}"] = [("y", S(ph, 5, -i*.55))]
+                return R, (0, -.01*k, .008*k), {}
             run = kind == "run"; amp = 30 if run else 18
             R["root"] = [("x", S(ph*2, 2.4 if run else 1.2)), ("z", S(ph, 2.2))]
             R["spine"] = [("y", S(ph, 3))]; R["chest"] = [("y", S(ph, -3)), ("x", S(ph*2, 1.6, .6))]
@@ -312,7 +329,8 @@ def quadruped(slug, ctx, prm):
             return R, (0, (.022 if run else .010)*math.sin(ph*2+.6), 0), {}
         return f
     clips = [("idle", 2.6, 33, pose("idle")), ("walk", 1.4, 25, pose("walk")),
-             ("run", .8, 25, pose("run")), ("roar", 2.0, 33, pose("roar"))]
+             ("run", .8, 25, pose("run")), ("sniff", 2.4, 33, pose("sniff")),
+             ("roar", 2.0, 33, pose("roar"))]
     return r, mask, clips, {}
 
 def swimmer(slug, ctx, prm):
@@ -378,8 +396,19 @@ def swimmer(slug, ctx, prm):
                     R[f"{tag}Tip.{s}"] = [("z", (1 if s=="L" else -1)*S(ph, 12, -.3))]
             return R, (0, (.03 if fast else .018)*math.sin(ph+.7), 0), {}
         return f
-    clips = [("idle", 2.6, 33, pose("idle")), ("swim", 1.6, 25, pose("swim")),
-             ("swim-fast", 1.0, 25, pose("swim-fast"))]
+    def sniff(t):
+        ph = 2*math.pi*t; k = .5 + .5*math.sin(ph); R = {}
+        R["chest"] = [("x", 6*k)]
+        for kk in range(nneck): R[f"neck{kk+1}"] = [("x", 10*k), ("y", S(ph*2, 5, -kk))]
+        R["head"] = [("x", 8*k), ("y", S(ph*2, 7))]
+        R["jaw"] = [("x", 5 + 7*max(0, math.sin(ph*3)))]
+        for i in range(len(tail_us)): R[f"tail{i+1}"] = [("y" if lateral else "x", S(ph, 4, -.6-i*.6))]
+        for tag, *_ in fins:
+            for s2 in "LR": R[f"{tag}.{s2}"] = [("z", (1 if s2=="L" else -1)*S(ph, 7, .3))]
+        return R, (0, -.015*k, .01*k), {}
+    clips = [("idle", 2.6, 33, pose("idle")), ("walk", 1.6, 25, pose("swim")),
+             ("run", 1.0, 25, pose("swim-fast")), ("sniff", 2.2, 33, sniff),
+             ("swim", 1.6, 25, pose("swim")), ("swim-fast", 1.0, 25, pose("swim-fast"))]
     if prm.get("roar"):
         base = pose("idle")
         def roar(t, base=base):
@@ -456,7 +485,15 @@ def winged(slug, ctx, prm):
             for i in range(len(prm["tail"])): R[f"tail{i+1}"] = [("y", S(ph, 5, -i*.5))]
             return R, (0, .014*abs(math.sin(ph)), 0), {}
         return f
+    def sniff(t):
+        ph = 2*math.pi*t; k = .5 + .5*math.sin(ph); R = {}
+        R["spine"] = [("x", 10*k)]; R["neck"] = [("x", 18*k)]
+        R["head"] = [("x", 14*k), ("y", S(ph*2, 6))]; R["jaw"] = [("x", 4 + 6*max(0, math.sin(ph*3)))]
+        for i in range(len(prm["tail"])): R[f"tail{i+1}"] = [("x", -8*k)]
+        for s2 in "LR": R[f"wing.{s2}"] = [("z", (1 if s2=="L" else -1)*6*k)]
+        return R, (0, -.02*k, .012*k), {}
     clips = [("idle", 2.2, 33, pose("idle")), ("walk", 1.0, 25, pose("walk")),
+             ("run", .85, 25, pose("fly")), ("sniff", 2.0, 33, sniff),
              ("fly", .85, 25, pose("fly")), ("squawk", 1.6, 33, pose("squawk"))]
     return r, mask, clips, {}
 
@@ -517,6 +554,12 @@ def radial(slug, ctx, prm):
             return R, (0, .012*math.sin(ph), 0), sc
         return f
     clips = [(name, dur, 33, pose(name)) for name, dur in prm["clips"]]
+    if prm.get("creature"):
+        have = {c[0] for c in clips}
+        walk_src = "swim" if "swim" in have else "pulse"
+        run_src = "reach" if "reach" in have else "swim"
+        clips = [clips[0], ("walk", 1.8, 33, pose(walk_src)), ("run", 1.2, 33, pose(run_src)),
+                 ("sniff", 2.2, 33, pose("reach" if "reach" in have else "pulse"))] + clips[1:]
     return r, mask, clips, {}
 
 def crustacean(slug, ctx, prm):
@@ -578,7 +621,16 @@ def crustacean(slug, ctx, prm):
             for i in range(3): R[f"tail{i+1}"] = [("y", S(ph, 4, -i*.5))]
             return R, ((.02*math.sin(ph) if slug=="crab" else 0), .012*abs(math.sin(ph*2)), 0), {}
         return f
+    def sniff(t):
+        ph = 2*math.pi*t; k = .5 + .5*math.sin(ph); R = {}
+        R["thorax"] = [("x", 6*k)]; R["head"] = [("x", 8*k), ("y", S(ph*2, 6))]
+        for s2 in "LR":
+            R[f"antenna.{s2}"] = [("x", S(ph*3, 12, 0 if s2=="L" else .8)), ("z", (1 if s2=="L" else -1)*S(ph*2, 8))]
+            R[f"clawArm.{s2}"] = [("x", -8*k)]
+        for i in range(3): R[f"tail{i+1}"] = [("x", 6*k)]
+        return R, (0, -.008*k, .01*k), {}
     clips = [("idle", 2.2, 33, pose("idle")), ("walk", 1.0, 25, pose("walk")),
+             ("run", .62, 25, pose("walk")), ("sniff", 2.0, 33, sniff),
              ("snap", 1.6, 33, pose("snap"))]
     return r, mask, clips, {}
 
@@ -698,13 +750,13 @@ def spec(slug, ctx):
             fins=[("frontFlipper",.70,.24,.85,.05,.78,"chest"),("rearFlipper",.14,.20,.62,.05,.04,"root")]))
     if slug == "jellyfish":
         return radial(slug, ctx, dict(n=8, cy=.72, rooty=.55, topy=.96, core_r=.34, body_above=.66,
-            chains=[(.52,.52),(.46,.28),(.38,.04)], clips=[("idle",2.8),("pulse",2.0),("swim",2.0)]))
+            chains=[(.52,.52),(.46,.28),(.38,.04)], creature=True, clips=[("idle",2.8),("pulse",2.0),("swim",2.0)]))
     if slug == "octopus":
         return radial(slug, ctx, dict(n=8, cy=.58, rooty=.30, topy=.92, core_r=.36, body_above=.62,
-            chains=[(.48,.30),(.82,.13),(.98,.04)], clips=[("idle",3.0),("swim",2.2),("reach",2.6)]))
+            chains=[(.48,.30),(.82,.13),(.98,.04)], creature=True, clips=[("idle",3.0),("swim",2.2),("reach",2.6)]))
     if slug == "kraken":
         return radial(slug, ctx, dict(n=8, cy=.68, rooty=.35, topy=.97, core_r=.34, body_above=.66,
-            chains=[(.50,.34),(.84,.15),(.98,.04)], clips=[("idle",3.2),("swim",2.4),("reach",2.8)]))
+            chains=[(.50,.34),(.84,.15),(.98,.04)], creature=True, clips=[("idle",3.2),("swim",2.4),("reach",2.8)]))
     if slug == "lobster":
         return crustacean(slug, ctx, dict(cy=.45, legs=[.40,.54,.68]))
     if slug == "crab":
