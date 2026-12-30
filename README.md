@@ -1,24 +1,26 @@
 # Rigged Models Library
 
-Phone-ready CC0 models curated from [Grab3D](https://grab3d.com), decimated
-from ~300k–800k triangles to ~24k with 1024px base-color / 512px
-normal+roughness textures, so other repos can pull them straight in.
+Phone-ready models other repos can pull straight in: CC0 models curated
+from [Grab3D](https://grab3d.com) decimated from ~300k–800k triangles to
+~24k, plus 9 rigged dinosaurs from dinosaur-game-mint (Mint.gg CC0
+meshes auto-rigged with Idle/Walk/Run/Roar; Tyrannosaurus is BlendSwap
+CC BY 3.0, Fan Art / non-commercial).
 
 **Live viewer:** https://sabertoothlyon.github.io/rigged-models/
 
-## What's inside (70 models, ~90 MB total)
+## What's inside (79 models, ~103 MB total)
 
 | Group | Count | Notes |
 | --- | ---: | --- |
 | Animals | 15 | Rigged, 5 clips each — Arabian horse, wild boar, wolf, jaguar, snow leopard, grizzly, hyena, deer, camel, otter, Labrador, dachshund, hamster, Maine Coon, alpaca |
 | Characters | 11 | Rigged walk/run — jungle explorer, fisherman, hooded rogue, dwarf, dragonkin, Krampus, yeti, troll, space marine, chef, medieval villager |
-| Dinosaurs | 8 | Static — realistic T. rex, velociraptor, triceratops, stegosaurus, brachiosaurus, spinosaurus, pterodactyl, plesiosaur |
+| Dinosaurs | 17 | 9 rigged Mint (velociraptor, triceratops, stegosaurus, spinosaurus, parasaurolophus, brachiosaurus, ankylosaurus, allosaurus, tyrannosaurus — Idle/Walk/Run/Roar) + 8 static Grab3D (realistic T. rex, velociraptor, triceratops, stegosaurus, brachiosaurus, spinosaurus, pterodactyl, plesiosaur) |
 | Hawaiian Ocean | 14 | Static — humpback, dolphin, sea turtle (honu), great white, octopus, jellyfish, clownfish, crab, lobster, seal, kraken, corals |
 | Pirate | 22 | Pirate captain + skeleton warrior rigged; ships, hideout, treasure, cannon, cutlass, wheel, anchor, compass, map, rum barrel, parrot, tropical island, palm, lighthouse static |
 
-28 models are rigged (skeleton + animation clips preserved through
-decimation); the rest are static props/creatures — Grab3D does not offer
-rigged variants of the dinosaurs or ocean animals.
+37 models are rigged (skeleton + animation clips); the rest are static
+props/creatures — Grab3D does not offer rigged variants of its dinosaurs
+or ocean animals, so the Mint set covers rigged dinosaurs.
 
 ## Pull a model into another project
 
@@ -56,8 +58,10 @@ Maine Coon, troll, wild boar). Skeletons and clips are untouched.
 
 ## License
 
-All models are **CC0 1.0** (public domain) from Grab3D — no attribution
-required, commercial use and redistribution allowed. Each manifest entry
-links its Grab3D source page and carries the origin/AI disclosure Grab3D
-publishes for that model. Viewer code is Andy's; Three.js is vendored
+Grab3D and Mint models are **CC0 1.0** (public domain) — no attribution
+required, commercial use and redistribution allowed. Exception:
+`mint-tyrannosaurus` is BlendSwap "low-poly t-rex" #87231 under
+**CC BY 3.0, Fan Art / non-commercial** — credit it and keep it
+non-commercial. Each manifest entry carries its own `license`, source
+page and origin disclosure. Viewer code is Andy's; Three.js is vendored
 under `lib/`.

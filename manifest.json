@@ -3,10 +3,10 @@
  "version": 1,
  "generated": "2026-12-29",
  "license": "CC0-1.0",
- "source": "Grab3D (https://grab3d.com) \u2014 CC0, no attribution required",
- "notes": "Phone-ready decimations (~24k triangles, 1024px base color / 512px normal+roughness). Rigged models keep skeleton + clips; dinosaurs/ocean/pirate props are static unless rigged:true. Pull any model by its pullUrl or relative file path.",
- "count": 70,
- "totalBytes": 89995752,
+ "source": "Grab3D (CC0) + Mint.gg dinosaurs (CC0, auto-rigged) + BlendSwap low-poly t-rex (CC BY 3.0, non-commercial)",
+ "notes": "Phone-ready models. Rigged models keep skeleton + clips. Mint dinosaurs are rigged Idle/Walk/Run/Roar (Tyrannosaurus Walk/Idle/Roar, CC BY 3.0 non-commercial); Grab3D dinosaurs/ocean are static unless rigged:true. Pull any model by pullUrl.",
+ "count": 79,
+ "totalBytes": 102930812,
  "models": [
   {
    "slug": "alpaca",
@@ -130,47 +130,6 @@
    },
    "decimation": "cluster-merge",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/arctic-wolf.glb"
-  },
-  {
-   "slug": "labrador-retriever",
-   "name": "Chocolate Labrador Retriever",
-   "group": "animals",
-   "category": "animals",
-   "file": "models/labrador-retriever.glb",
-   "thumb": "thumbs/labrador-retriever.webp",
-   "bytes": 1715484,
-   "sha256": "9697df33541464fff4537fc074adcdcce8bc785ceaaad83773bbc1ba36c18c1c",
-   "triangles": 24000,
-   "vertices": 21559,
-   "sourceTriangles": 300000,
-   "rigged": true,
-   "joints": 30,
-   "animations": [
-    "eat",
-    "idle",
-    "run",
-    "wag-tail",
-    "walk"
-   ],
-   "dimensionsMeters": [
-    0.341,
-    1.1,
-    0.717
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/labrador-retriever/",
-   "sourceFile": "https://grab3d.com/dl/labrador-retriever-rigged/labrador-retriever-rigged.glb",
-   "sourceBytes": 13775444,
-   "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender. Skeleton, skinning and the animation clips were added automatically with Meshy Auto-Rig and its animation library.",
-    "licenseUrl": "https://grab3d.com/dl/labrador-retriever-rigged/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/labrador-retriever-rigged/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/labrador-retriever.glb"
   },
   {
    "slug": "dachshund",
@@ -376,6 +335,47 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/jaguar.glb"
+  },
+  {
+   "slug": "labrador-retriever",
+   "name": "Chocolate Labrador Retriever",
+   "group": "animals",
+   "category": "animals",
+   "file": "models/labrador-retriever.glb",
+   "thumb": "thumbs/labrador-retriever.webp",
+   "bytes": 1715484,
+   "sha256": "9697df33541464fff4537fc074adcdcce8bc785ceaaad83773bbc1ba36c18c1c",
+   "triangles": 24000,
+   "vertices": 21559,
+   "sourceTriangles": 300000,
+   "rigged": true,
+   "joints": 30,
+   "animations": [
+    "eat",
+    "idle",
+    "run",
+    "wag-tail",
+    "walk"
+   ],
+   "dimensionsMeters": [
+    0.341,
+    1.1,
+    0.717
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/animals/labrador-retriever/",
+   "sourceFile": "https://grab3d.com/dl/labrador-retriever-rigged/labrador-retriever-rigged.glb",
+   "sourceBytes": 13775444,
+   "origin": {
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender. Skeleton, skinning and the animation clips were added automatically with Meshy Auto-Rig and its animation library.",
+    "licenseUrl": "https://grab3d.com/dl/labrador-retriever-rigged/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/labrador-retriever-rigged/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/labrador-retriever.glb"
   },
   {
    "slug": "maine-coon-cat",
@@ -622,44 +622,6 @@
    },
    "decimation": "cluster-merge",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/wild-boar.glb"
-  },
-  {
-   "slug": "troll",
-   "name": "Bridge Troll",
-   "group": "characters",
-   "category": "characters",
-   "file": "models/troll.glb",
-   "thumb": "thumbs/troll.webp",
-   "bytes": 1198428,
-   "sha256": "3a947e70596d81f2e2bfb15fb5cb7fa6cad0df016c0756127009c819e7ef5204",
-   "triangles": 22854,
-   "vertices": 6597,
-   "sourceTriangles": 185000,
-   "rigged": true,
-   "joints": 24,
-   "animations": [
-    "run",
-    "walk"
-   ],
-   "dimensionsMeters": [
-    2.311,
-    1.031,
-    2.399
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/characters/troll/",
-   "sourceFile": "https://grab3d.com/dl/troll-rigged/troll-rigged.glb",
-   "sourceBytes": 14051964,
-   "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender. Skeleton, skinning and the walk and run clips were added automatically with Meshy Auto-Rig.",
-    "licenseUrl": "https://grab3d.com/dl/troll-rigged/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/troll-rigged/manifest.json"
-   },
-   "decimation": "cluster-merge",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/troll.glb"
   },
   {
    "slug": "chef",
@@ -1004,6 +966,44 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/space-marine.glb"
   },
   {
+   "slug": "troll",
+   "name": "Bridge Troll",
+   "group": "characters",
+   "category": "characters",
+   "file": "models/troll.glb",
+   "thumb": "thumbs/troll.webp",
+   "bytes": 1198428,
+   "sha256": "3a947e70596d81f2e2bfb15fb5cb7fa6cad0df016c0756127009c819e7ef5204",
+   "triangles": 22854,
+   "vertices": 6597,
+   "sourceTriangles": 185000,
+   "rigged": true,
+   "joints": 24,
+   "animations": [
+    "run",
+    "walk"
+   ],
+   "dimensionsMeters": [
+    2.311,
+    1.031,
+    2.399
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/characters/troll/",
+   "sourceFile": "https://grab3d.com/dl/troll-rigged/troll-rigged.glb",
+   "sourceBytes": 14051964,
+   "origin": {
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender. Skeleton, skinning and the walk and run clips were added automatically with Meshy Auto-Rig.",
+    "licenseUrl": "https://grab3d.com/dl/troll-rigged/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/troll-rigged/manifest.json"
+   },
+   "decimation": "cluster-merge",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/troll.glb"
+  },
+  {
    "slug": "yeti",
    "name": "Yeti",
    "group": "characters",
@@ -1075,6 +1075,329 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/brachiosaurus.glb"
+  },
+  {
+   "slug": "mint-allosaurus",
+   "name": "Allosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-allosaurus.glb",
+   "thumb": "thumbs/mint-allosaurus.webp",
+   "bytes": 1714788,
+   "sha256": "be73472e4ed6a02161ba86ad5ede574b8640e228d38be5c303822fd96a345775",
+   "triangles": 17115,
+   "vertices": 15705,
+   "sourceTriangles": 17115,
+   "rigged": true,
+   "joints": 24,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    1.569,
+    1.701,
+    1.899
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/allosaurus.glb",
+   "sourceBytes": 1714788,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-allosaurus.glb"
+  },
+  {
+   "slug": "mint-ankylosaurus",
+   "name": "Ankylosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-ankylosaurus.glb",
+   "thumb": "thumbs/mint-ankylosaurus.webp",
+   "bytes": 1770328,
+   "sha256": "54c5aec7360f1655356b85769b57a46c239fb6ce112cf4fb943e4d3ac8311b96",
+   "triangles": 19290,
+   "vertices": 16670,
+   "sourceTriangles": 19290,
+   "rigged": true,
+   "joints": 21,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.87,
+    1.062,
+    1.902
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/ankylosaurus.glb",
+   "sourceBytes": 1770328,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-ankylosaurus.glb"
+  },
+  {
+   "slug": "mint-brachiosaurus",
+   "name": "Brachiosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-brachiosaurus.glb",
+   "thumb": "thumbs/mint-brachiosaurus.webp",
+   "bytes": 1361500,
+   "sha256": "a788ca6bf983752a39d1f8b17ac773463efa7b8c1d1be82fb3fb97b8e3afeefc",
+   "triangles": 19008,
+   "vertices": 13034,
+   "sourceTriangles": 19008,
+   "rigged": true,
+   "joints": 25,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.454,
+    1.895,
+    1.822
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/brachiosaurus.glb",
+   "sourceBytes": 1361500,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-brachiosaurus.glb"
+  },
+  {
+   "slug": "mint-parasaurolophus",
+   "name": "Parasaurolophus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-parasaurolophus.glb",
+   "thumb": "thumbs/mint-parasaurolophus.webp",
+   "bytes": 1265016,
+   "sha256": "7c0428414e41515afebf7b767a526079a50a7aa9f62f149b8670de8c51ec8a13",
+   "triangles": 19202,
+   "vertices": 13187,
+   "sourceTriangles": 19202,
+   "rigged": true,
+   "joints": 24,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.611,
+    1.638,
+    1.902
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/parasaurolophus.glb",
+   "sourceBytes": 1265016,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-parasaurolophus.glb"
+  },
+  {
+   "slug": "mint-spinosaurus",
+   "name": "Spinosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-spinosaurus.glb",
+   "thumb": "thumbs/mint-spinosaurus.webp",
+   "bytes": 1480624,
+   "sha256": "cd6cd7aae2d35cfe2c9ff33ba9220ed625dc9bc83742c2f9282ebbb22bab238c",
+   "triangles": 19962,
+   "vertices": 14753,
+   "sourceTriangles": 19962,
+   "rigged": true,
+   "joints": 24,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.755,
+    1.273,
+    1.893
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/spinosaurus.glb",
+   "sourceBytes": 1480624,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-spinosaurus.glb"
+  },
+  {
+   "slug": "mint-stegosaurus",
+   "name": "Stegosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-stegosaurus.glb",
+   "thumb": "thumbs/mint-stegosaurus.webp",
+   "bytes": 1591684,
+   "sha256": "3a2355bf2f096a83324898c0cd3b506010611f7adc798f67155673055c4e30b1",
+   "triangles": 19226,
+   "vertices": 15524,
+   "sourceTriangles": 19226,
+   "rigged": true,
+   "joints": 22,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.652,
+    1.135,
+    1.903
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/stegosaurus.glb",
+   "sourceBytes": 1591684,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-stegosaurus.glb"
+  },
+  {
+   "slug": "mint-triceratops",
+   "name": "Triceratops (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-triceratops.glb",
+   "thumb": "thumbs/mint-triceratops.webp",
+   "bytes": 1726648,
+   "sha256": "7e1d93fd4adb10266da26e72e70af5235102e0cec4ec9082d570dc5dffb446bd",
+   "triangles": 19844,
+   "vertices": 15211,
+   "sourceTriangles": 19844,
+   "rigged": true,
+   "joints": 21,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.732,
+    1.312,
+    1.909
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/triceratops.glb",
+   "sourceBytes": 1726648,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-triceratops.glb"
+  },
+  {
+   "slug": "mint-tyrannosaurus",
+   "name": "Tyrannosaurus (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-tyrannosaurus.glb",
+   "thumb": "thumbs/mint-tyrannosaurus.webp",
+   "bytes": 470888,
+   "sha256": "a779d794b58123d80041806bcaeb714ce2097b332bfb6adb67a24e6a97330160",
+   "triangles": 2656,
+   "vertices": 4950,
+   "sourceTriangles": 2656,
+   "rigged": true,
+   "joints": 52,
+   "animations": [
+    "Walk",
+    "Idle",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    2.1,
+    4.407,
+    9.526
+   ],
+   "license": "CC-BY-3.0",
+   "sourcePage": "https://www.blendswap.com/blends/view/87231",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/tyrannosaurus.glb",
+   "sourceBytes": 470888,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "BlendSwap \"low-poly t-rex\" #87231, CC BY 3.0 Fan Art / non-commercial; converted .blend to GLB, Walk/Idle authored, Roar appended."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-tyrannosaurus.glb"
+  },
+  {
+   "slug": "mint-velociraptor",
+   "name": "Velociraptor (Mint, rigged)",
+   "group": "dinosaurs",
+   "category": "creatures",
+   "file": "models/mint-velociraptor.glb",
+   "thumb": "thumbs/mint-velociraptor.webp",
+   "bytes": 1553584,
+   "sha256": "df21b8df2ec1ba42ff7523c97d611d94f65a279357fd565cb6cd003481c3059b",
+   "triangles": 19186,
+   "vertices": 13285,
+   "sourceTriangles": 19186,
+   "rigged": true,
+   "joints": 24,
+   "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Roar"
+   ],
+   "dimensionsMeters": [
+    0.56,
+    1.257,
+    1.903
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+   "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/velociraptor.glb",
+   "sourceBytes": 1553584,
+   "origin": {
+    "method": "auto-rigged",
+    "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+   },
+   "decimation": "none (1024px textures)",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-velociraptor.glb"
   },
   {
    "slug": "plesiosaur",
@@ -1322,74 +1645,39 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/velociraptor.glb"
   },
   {
-   "slug": "lobster",
-   "name": "Blue Lobster",
+   "slug": "clownfish",
+   "name": "Clownfish",
    "group": "hawaiian-ocean",
    "category": "animals",
-   "file": "models/lobster.glb",
-   "thumb": "thumbs/lobster.webp",
-   "bytes": 1259060,
-   "sha256": "269713e0ebf214dd3975e12f7f64732be31b113a15ef13beb3e3740aa02ca626",
+   "file": "models/clownfish.glb",
+   "thumb": "thumbs/clownfish.webp",
+   "bytes": 959032,
+   "sha256": "bd5de2e8887ec5ced981b651fcdabd3555659391ada024075a878eddb4a51a97",
    "triangles": 24000,
-   "vertices": 22365,
-   "sourceTriangles": 720438,
+   "vertices": 19140,
+   "sourceTriangles": 517626,
    "rigged": false,
    "joints": 0,
    "animations": [],
    "dimensionsMeters": [
-    0.299,
-    0.5,
-    0.147
+    0.065,
+    0.11,
+    0.063
    ],
    "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/lobster/",
-   "sourceFile": "https://grab3d.com/dl/lobster/lobster.glb",
-   "sourceBytes": 27991984,
+   "sourcePage": "https://grab3d.com/models/animals/clownfish/",
+   "sourceFile": "https://grab3d.com/dl/clownfish/clownfish.glb",
+   "sourceBytes": 17430156,
    "origin": {
     "method": "ai-assisted",
     "aiContent": true,
     "aiAssistedCode": null,
     "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
-    "licenseUrl": "https://grab3d.com/dl/lobster/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/lobster/manifest.json"
+    "licenseUrl": "https://grab3d.com/dl/clownfish/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/clownfish/manifest.json"
    },
    "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/lobster.glb"
-  },
-  {
-   "slug": "dolphin",
-   "name": "Bottlenose Dolphin",
-   "group": "hawaiian-ocean",
-   "category": "animals",
-   "file": "models/dolphin.glb",
-   "thumb": "thumbs/dolphin.webp",
-   "bytes": 875136,
-   "sha256": "5f08c81db6ef09dc9db418cdab75d8844ff2776135f7280e11d3b2dca7ec1d71",
-   "triangles": 24000,
-   "vertices": 17264,
-   "sourceTriangles": 71906,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    0.833,
-    2.8,
-    0.957
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/dolphin/",
-   "sourceFile": "https://grab3d.com/dl/dolphin/dolphin.glb",
-   "sourceBytes": 5374476,
-   "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
-    "licenseUrl": "https://grab3d.com/dl/dolphin/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/dolphin/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/dolphin.glb"
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/clownfish.glb"
   },
   {
    "slug": "coral-brain-round",
@@ -1427,39 +1715,39 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/coral-brain-round.glb"
   },
   {
-   "slug": "clownfish",
-   "name": "Clownfish",
+   "slug": "coral-fan-purple",
+   "name": "Purple Sea Fan",
    "group": "hawaiian-ocean",
-   "category": "animals",
-   "file": "models/clownfish.glb",
-   "thumb": "thumbs/clownfish.webp",
-   "bytes": 959032,
-   "sha256": "bd5de2e8887ec5ced981b651fcdabd3555659391ada024075a878eddb4a51a97",
-   "triangles": 24000,
-   "vertices": 19140,
-   "sourceTriangles": 517626,
+   "category": "nature",
+   "file": "models/coral-fan-purple.glb",
+   "thumb": "thumbs/coral-fan-purple.webp",
+   "bytes": 669948,
+   "sha256": "6a8eefa0cc2e29bb14307e7673349c66588c24c0d29f059a599bf55755d7ab27",
+   "triangles": 16800,
+   "vertices": 13196,
+   "sourceTriangles": 16800,
    "rigged": false,
    "joints": 0,
    "animations": [],
    "dimensionsMeters": [
-    0.065,
-    0.11,
-    0.063
+    1.265,
+    0.823,
+    1.257
    ],
    "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/clownfish/",
-   "sourceFile": "https://grab3d.com/dl/clownfish/clownfish.glb",
-   "sourceBytes": 17430156,
+   "sourcePage": "https://grab3d.com/models/nature/coral-fan-purple/",
+   "sourceFile": "https://grab3d.com/dl/coral-fan-purple/coral-fan-purple.glb",
+   "sourceBytes": 1105308,
    "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
-    "licenseUrl": "https://grab3d.com/dl/clownfish/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/clownfish/manifest.json"
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/coral-fan-purple/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/coral-fan-purple/manifest.json"
    },
    "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/clownfish.glb"
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/coral-fan-purple.glb"
   },
   {
    "slug": "coral-reef-cluster",
@@ -1497,6 +1785,76 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/coral-reef-cluster.glb"
   },
   {
+   "slug": "crab",
+   "name": "Red Rock Crab",
+   "group": "hawaiian-ocean",
+   "category": "animals",
+   "file": "models/crab.glb",
+   "thumb": "thumbs/crab.webp",
+   "bytes": 1103972,
+   "sha256": "15f514c473725fc0128450b39cb2b45bc9c0b672aa7f7ba12fefe6562e892da2",
+   "triangles": 23998,
+   "vertices": 20145,
+   "sourceTriangles": 800000,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.2,
+    0.13,
+    0.069
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/animals/crab/",
+   "sourceFile": "https://grab3d.com/dl/crab/crab.glb",
+   "sourceBytes": 27764708,
+   "origin": {
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+    "licenseUrl": "https://grab3d.com/dl/crab/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/crab/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/crab.glb"
+  },
+  {
+   "slug": "dolphin",
+   "name": "Bottlenose Dolphin",
+   "group": "hawaiian-ocean",
+   "category": "animals",
+   "file": "models/dolphin.glb",
+   "thumb": "thumbs/dolphin.webp",
+   "bytes": 875136,
+   "sha256": "5f08c81db6ef09dc9db418cdab75d8844ff2776135f7280e11d3b2dca7ec1d71",
+   "triangles": 24000,
+   "vertices": 17264,
+   "sourceTriangles": 71906,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.833,
+    2.8,
+    0.957
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/animals/dolphin/",
+   "sourceFile": "https://grab3d.com/dl/dolphin/dolphin.glb",
+   "sourceBytes": 5374476,
+   "origin": {
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+    "licenseUrl": "https://grab3d.com/dl/dolphin/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/dolphin/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/dolphin.glb"
+  },
+  {
    "slug": "great-white-shark",
    "name": "Great White Shark",
    "group": "hawaiian-ocean",
@@ -1530,41 +1888,6 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/great-white-shark.glb"
-  },
-  {
-   "slug": "seal",
-   "name": "Harbor Seal",
-   "group": "hawaiian-ocean",
-   "category": "animals",
-   "file": "models/seal.glb",
-   "thumb": "thumbs/seal.webp",
-   "bytes": 955012,
-   "sha256": "b25f0aed34f9f62bf62e70d40807a2f80efafde0b18321dbff9b522fac0123e0",
-   "triangles": 24000,
-   "vertices": 16854,
-   "sourceTriangles": 141158,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    0.646,
-    1.6,
-    0.556
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/seal/",
-   "sourceFile": "https://grab3d.com/dl/seal/seal.glb",
-   "sourceBytes": 10612648,
-   "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
-    "licenseUrl": "https://grab3d.com/dl/seal/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/seal/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/seal.glb"
   },
   {
    "slug": "humpback-whale",
@@ -1672,6 +1995,41 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/kraken.glb"
   },
   {
+   "slug": "lobster",
+   "name": "Blue Lobster",
+   "group": "hawaiian-ocean",
+   "category": "animals",
+   "file": "models/lobster.glb",
+   "thumb": "thumbs/lobster.webp",
+   "bytes": 1259060,
+   "sha256": "269713e0ebf214dd3975e12f7f64732be31b113a15ef13beb3e3740aa02ca626",
+   "triangles": 24000,
+   "vertices": 22365,
+   "sourceTriangles": 720438,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.299,
+    0.5,
+    0.147
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/animals/lobster/",
+   "sourceFile": "https://grab3d.com/dl/lobster/lobster.glb",
+   "sourceBytes": 27991984,
+   "origin": {
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+    "licenseUrl": "https://grab3d.com/dl/lobster/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/lobster/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/lobster.glb"
+  },
+  {
    "slug": "octopus",
    "name": "Octopus",
    "group": "hawaiian-ocean",
@@ -1705,76 +2063,6 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/octopus.glb"
-  },
-  {
-   "slug": "coral-fan-purple",
-   "name": "Purple Sea Fan",
-   "group": "hawaiian-ocean",
-   "category": "nature",
-   "file": "models/coral-fan-purple.glb",
-   "thumb": "thumbs/coral-fan-purple.webp",
-   "bytes": 669948,
-   "sha256": "6a8eefa0cc2e29bb14307e7673349c66588c24c0d29f059a599bf55755d7ab27",
-   "triangles": 16800,
-   "vertices": 13196,
-   "sourceTriangles": 16800,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    1.265,
-    0.823,
-    1.257
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/nature/coral-fan-purple/",
-   "sourceFile": "https://grab3d.com/dl/coral-fan-purple/coral-fan-purple.glb",
-   "sourceBytes": 1105308,
-   "origin": {
-    "method": "procedural",
-    "aiContent": false,
-    "aiAssistedCode": true,
-    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
-    "licenseUrl": "https://grab3d.com/dl/coral-fan-purple/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/coral-fan-purple/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/coral-fan-purple.glb"
-  },
-  {
-   "slug": "crab",
-   "name": "Red Rock Crab",
-   "group": "hawaiian-ocean",
-   "category": "animals",
-   "file": "models/crab.glb",
-   "thumb": "thumbs/crab.webp",
-   "bytes": 1103972,
-   "sha256": "15f514c473725fc0128450b39cb2b45bc9c0b672aa7f7ba12fefe6562e892da2",
-   "triangles": 23998,
-   "vertices": 20145,
-   "sourceTriangles": 800000,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    0.2,
-    0.13,
-    0.069
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/animals/crab/",
-   "sourceFile": "https://grab3d.com/dl/crab/crab.glb",
-   "sourceBytes": 27764708,
-   "origin": {
-    "method": "ai-assisted",
-    "aiContent": true,
-    "aiAssistedCode": null,
-    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
-    "licenseUrl": "https://grab3d.com/dl/crab/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/crab/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/crab.glb"
   },
   {
    "slug": "sea-turtle",
@@ -1812,74 +2100,39 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/sea-turtle.glb"
   },
   {
-   "slug": "rum-barrel",
-   "name": "Barrel with Tap",
-   "group": "pirate",
-   "category": "props",
-   "file": "models/rum-barrel.glb",
-   "thumb": "thumbs/rum-barrel.webp",
-   "bytes": 746980,
-   "sha256": "c8c52fc7eaaf44fca5c48a18bff40a4a297a96b8c8f39d075ea62d0411cc4bae",
-   "triangles": 15184,
-   "vertices": 14928,
-   "sourceTriangles": 15184,
+   "slug": "seal",
+   "name": "Harbor Seal",
+   "group": "hawaiian-ocean",
+   "category": "animals",
+   "file": "models/seal.glb",
+   "thumb": "thumbs/seal.webp",
+   "bytes": 955012,
+   "sha256": "b25f0aed34f9f62bf62e70d40807a2f80efafde0b18321dbff9b522fac0123e0",
+   "triangles": 24000,
+   "vertices": 16854,
+   "sourceTriangles": 141158,
    "rigged": false,
    "joints": 0,
    "animations": [],
    "dimensionsMeters": [
-    0.597,
-    1.014,
-    0.702
+    0.646,
+    1.6,
+    0.556
    ],
    "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/props/rum-barrel/",
-   "sourceFile": "https://grab3d.com/dl/rum-barrel/rum-barrel.glb",
-   "sourceBytes": 1214804,
+   "sourcePage": "https://grab3d.com/models/animals/seal/",
+   "sourceFile": "https://grab3d.com/dl/seal/seal.glb",
+   "sourceBytes": 10612648,
    "origin": {
-    "method": "procedural",
-    "aiContent": false,
-    "aiAssistedCode": true,
-    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
-    "licenseUrl": "https://grab3d.com/dl/rum-barrel/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/rum-barrel/manifest.json"
+    "method": "ai-assisted",
+    "aiContent": true,
+    "aiAssistedCode": null,
+    "detail": "Base mesh and textures generated with an AI image-to-3D tool (Meshy), then cleaned up, scaled, textured and checked in Blender.",
+    "licenseUrl": "https://grab3d.com/dl/seal/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/seal/manifest.json"
    },
    "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/rum-barrel.glb"
-  },
-  {
-   "slug": "compass",
-   "name": "Brass Compass",
-   "group": "pirate",
-   "category": "props",
-   "file": "models/compass.glb",
-   "thumb": "thumbs/compass.webp",
-   "bytes": 490752,
-   "sha256": "2238d602e0129819bc8e0e35ddafcb60990af5c7b0f4cd9b763ad4ea1df572b8",
-   "triangles": 8386,
-   "vertices": 7936,
-   "sourceTriangles": 8386,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    0.082,
-    0.109,
-    0.097
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/props/compass/",
-   "sourceFile": "https://grab3d.com/dl/compass/compass.glb",
-   "sourceBytes": 1066064,
-   "origin": {
-    "method": "procedural",
-    "aiContent": false,
-    "aiAssistedCode": true,
-    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
-    "licenseUrl": "https://grab3d.com/dl/compass/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/compass/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/compass.glb"
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/seal.glb"
   },
   {
    "slug": "cannonball-pile",
@@ -1915,6 +2168,41 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/cannonball-pile.glb"
+  },
+  {
+   "slug": "compass",
+   "name": "Brass Compass",
+   "group": "pirate",
+   "category": "props",
+   "file": "models/compass.glb",
+   "thumb": "thumbs/compass.webp",
+   "bytes": 490752,
+   "sha256": "2238d602e0129819bc8e0e35ddafcb60990af5c7b0f4cd9b763ad4ea1df572b8",
+   "triangles": 8386,
+   "vertices": 7936,
+   "sourceTriangles": 8386,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.082,
+    0.109,
+    0.097
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/props/compass/",
+   "sourceFile": "https://grab3d.com/dl/compass/compass.glb",
+   "sourceBytes": 1066064,
+   "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/compass/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/compass/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/compass.glb"
   },
   {
    "slug": "cutlass",
@@ -2020,6 +2308,41 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/lighthouse.glb"
+  },
+  {
+   "slug": "map",
+   "name": "Treasure Map",
+   "group": "pirate",
+   "category": "props",
+   "file": "models/map.glb",
+   "thumb": "thumbs/map.webp",
+   "bytes": 337016,
+   "sha256": "275d2b706c2434ee31ccc7bc700fad1cfd2a244374f332cc5bc88dbe2a1e25e7",
+   "triangles": 7848,
+   "vertices": 6254,
+   "sourceTriangles": 7848,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.4,
+    0.351,
+    0.032
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/props/map/",
+   "sourceFile": "https://grab3d.com/dl/map/map.glb",
+   "sourceBytes": 621232,
+   "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/map/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/map/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/map.glb"
   },
   {
    "slug": "palm-tree",
@@ -2235,6 +2558,41 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/pirate-sloop.glb"
   },
   {
+   "slug": "rum-barrel",
+   "name": "Barrel with Tap",
+   "group": "pirate",
+   "category": "props",
+   "file": "models/rum-barrel.glb",
+   "thumb": "thumbs/rum-barrel.webp",
+   "bytes": 746980,
+   "sha256": "c8c52fc7eaaf44fca5c48a18bff40a4a297a96b8c8f39d075ea62d0411cc4bae",
+   "triangles": 15184,
+   "vertices": 14928,
+   "sourceTriangles": 15184,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    0.597,
+    1.014,
+    0.702
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/props/rum-barrel/",
+   "sourceFile": "https://grab3d.com/dl/rum-barrel/rum-barrel.glb",
+   "sourceBytes": 1214804,
+   "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/rum-barrel/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/rum-barrel/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/rum-barrel.glb"
+  },
+  {
    "slug": "sea-chest",
    "name": "Sea Chest",
    "group": "pirate",
@@ -2413,41 +2771,6 @@
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/skeleton-warrior.glb"
   },
   {
-   "slug": "underwater-treasure-trove",
-   "name": "Sunken Treasure Chest",
-   "group": "pirate",
-   "category": "props",
-   "file": "models/underwater-treasure-trove.glb",
-   "thumb": "thumbs/underwater-treasure-trove.webp",
-   "bytes": 1351184,
-   "sha256": "63369546f0731469dd09242ae8de7b52d63c4635b83b4e63872124f9d73dc14f",
-   "triangles": 23998,
-   "vertices": 28400,
-   "sourceTriangles": 26697,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    2.128,
-    1.751,
-    0.936
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/props/underwater-treasure-trove/",
-   "sourceFile": "https://grab3d.com/dl/underwater-treasure-trove/underwater-treasure-trove.glb",
-   "sourceBytes": 2270756,
-   "origin": {
-    "method": "procedural",
-    "aiContent": false,
-    "aiAssistedCode": true,
-    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
-    "licenseUrl": "https://grab3d.com/dl/underwater-treasure-trove/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/underwater-treasure-trove/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/underwater-treasure-trove.glb"
-  },
-  {
    "slug": "treasure-chest",
    "name": "Treasure Chest",
    "group": "pirate",
@@ -2481,41 +2804,6 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/treasure-chest.glb"
-  },
-  {
-   "slug": "map",
-   "name": "Treasure Map",
-   "group": "pirate",
-   "category": "props",
-   "file": "models/map.glb",
-   "thumb": "thumbs/map.webp",
-   "bytes": 337016,
-   "sha256": "275d2b706c2434ee31ccc7bc700fad1cfd2a244374f332cc5bc88dbe2a1e25e7",
-   "triangles": 7848,
-   "vertices": 6254,
-   "sourceTriangles": 7848,
-   "rigged": false,
-   "joints": 0,
-   "animations": [],
-   "dimensionsMeters": [
-    0.4,
-    0.351,
-    0.032
-   ],
-   "license": "CC0-1.0",
-   "sourcePage": "https://grab3d.com/models/props/map/",
-   "sourceFile": "https://grab3d.com/dl/map/map.glb",
-   "sourceBytes": 621232,
-   "origin": {
-    "method": "procedural",
-    "aiContent": false,
-    "aiAssistedCode": true,
-    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
-    "licenseUrl": "https://grab3d.com/dl/map/LICENSE.txt",
-    "manifestUrl": "https://grab3d.com/dl/map/manifest.json"
-   },
-   "decimation": "meshopt-simplify",
-   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/map.glb"
   },
   {
    "slug": "treasure-pile",
@@ -2586,6 +2874,41 @@
    },
    "decimation": "meshopt-simplify",
    "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/tropical-island.glb"
+  },
+  {
+   "slug": "underwater-treasure-trove",
+   "name": "Sunken Treasure Chest",
+   "group": "pirate",
+   "category": "props",
+   "file": "models/underwater-treasure-trove.glb",
+   "thumb": "thumbs/underwater-treasure-trove.webp",
+   "bytes": 1351184,
+   "sha256": "63369546f0731469dd09242ae8de7b52d63c4635b83b4e63872124f9d73dc14f",
+   "triangles": 23998,
+   "vertices": 28400,
+   "sourceTriangles": 26697,
+   "rigged": false,
+   "joints": 0,
+   "animations": [],
+   "dimensionsMeters": [
+    2.128,
+    1.751,
+    0.936
+   ],
+   "license": "CC0-1.0",
+   "sourcePage": "https://grab3d.com/models/props/underwater-treasure-trove/",
+   "sourceFile": "https://grab3d.com/dl/underwater-treasure-trove/underwater-treasure-trove.glb",
+   "sourceBytes": 2270756,
+   "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/underwater-treasure-trove/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/underwater-treasure-trove/manifest.json"
+   },
+   "decimation": "meshopt-simplify",
+   "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/underwater-treasure-trove.glb"
   }
  ]
 }
