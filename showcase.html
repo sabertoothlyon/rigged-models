@@ -129,6 +129,8 @@ const MODELS=[
  ["Brown cow herd","kualoa"],["Pied cow herd","kualoa"],["Sheep flock","kualoa"],
  ["79-model library (animals · characters · dinosaurs · ocean · pirate)","library"]
 ];
+// Scary-mode rendering techniques (inferred set — reel caption names none of the eleven)
+const SCARY=["Subsurface scattering (fresnel/backlight approx)","Ambient occlusion / contact shadows","Normal/bump scale detail","Rim lighting","Volumetric fog (mist cards)","God rays (additive shafts)","Depth of field ◐ (long-lens FOV, no bokeh pass)","Film grain + vignette (scary only)","Specular wetness","ACES color grading","Soft shadows (PCFSoft + radius)"];
 const grid=document.getElementById('grid'),count=document.getElementById('count'),q=document.getElementById('q');
 const sym={a:['✓','applied'],p:['◐','partial'],s:['—','skipped']};
 let filter='all';
@@ -154,6 +156,9 @@ function render(){
    <div class="rig">${G.rig}</div><p class="note">${G.note}</p>
    <details><summary>Animation terms — ${applied} applied · ${partial} partial · ${15-applied-partial} skipped</summary>
    <ul class="terms">${TERMS.map((t,i)=>{const[s,cls]=sym[G.terms[i]];return `<li><span class="st ${cls}">${s}</span>${t}</li>`}).join('')}</ul></details>
+   ${['prehistoric','triceratops','prehistoricQuad','raptor'].includes(g)?`<details><summary>Scary mode — 11 rendering techniques (inferred)</summary>
+   <ul class="terms">${SCARY.map(t=>`<li><span class="st applied">✓</span>${t}</li>`).join('')}</ul>
+   <p class="note">Toggle in the build's ☰ panel, default off (flat-clean daylight preserved). <a href="${G.url}?scary=1">Open straight into scary mode ↗</a></p></details>`:''}
    <a class="open" href="${G.url}">${g==='blender'?'Spin it above ↑':'Open live build ↗'}</a></div>`;
   grid.appendChild(card);
  }
