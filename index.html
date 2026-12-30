@@ -26,7 +26,7 @@ button.on{background:#ffaa00;color:#111;border-color:#ffaa00;font-weight:700}
 #toast{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:5;background:rgba(5,15,26,.9);border:1px solid #ffaa00;color:#ffe2ae;padding:7px 10px;font-size:13px;display:none;max-width:60vw}
 a{color:#00f0ff}
 </style></head><body>
-<div id="hud"><h1>RIGGED MODELS LIBRARY</h1><div id="name">Loading…</div><div id="sub">CC0 Grab3D models, decimated for phone (~24k tris). Drag to orbit, pinch/scroll to zoom.</div></div>
+<div id="hud"><h1>RIGGED MODELS LIBRARY</h1><div id="name">Loading…</div><div id="sub">Grab3D + Mint rigged dinosaurs, phone-ready.  Drag to orbit, pinch/scroll to zoom.</div></div>
 <div id="toast"></div>
 <div id="bar">
  <button id="browse">☰ Models</button><span id="anims"></span>
@@ -34,7 +34,7 @@ a{color:#00f0ff}
  <a id="dl" href="#" download><button>⬇ GLB</button></a>
 </div>
 <div id="drawer">
- <div id="tools"><input id="q" type="search" placeholder="Search 70 models…">
+ <div id="tools"><input id="q" type="search" placeholder="Search 79 models…">
  <button data-g="all" class="chip on">All</button><button data-g="animals" class="chip">Animals</button>
  <button data-g="characters" class="chip">Characters</button><button data-g="dinosaurs" class="chip">Dinosaurs</button>
  <button data-g="hawaiian-ocean" class="chip">Hawaiian Ocean</button><button data-g="pirate" class="chip">Pirate</button>
@@ -85,7 +85,7 @@ function play(name){
 }
 async function load(m){
  current=m;$('name').textContent=m.name;
- $('sub').textContent=`${m.group.replace(/-/g,' ')} · ${m.rigged?m.joints+' joints · '+m.animations.join('/'):'static'} · ${(m.triangles/1000).toFixed(1)}k tris · ${(m.bytes/1048576).toFixed(2)} MB · CC0`;
+ $('sub').textContent=`${m.group.replace(/-/g,' ')} · ${m.rigged?m.joints+' joints · '+m.animations.join('/'):'static'} · ${(m.triangles/1000).toFixed(1)}k tris · ${(m.bytes/1048576).toFixed(2)} MB · ${m.license||'CC0'}`;
  $('dl').href=m.file;
  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.slug===m.slug));
  history.replaceState(null,'','?model='+m.slug);
@@ -99,7 +99,7 @@ async function load(m){
    const b=document.createElement('button');b.textContent=clip.name;b.dataset.clip=clip.name;
    b.onclick=()=>play(clip.name);$('anims').appendChild(b);
   }
-  play(actions.idle?'idle':gltf.animations[0].name);
+  play(actions.idle?'idle':actions.Idle?'Idle':gltf.animations[0].name);
  }
 }
 function renderGrid(){

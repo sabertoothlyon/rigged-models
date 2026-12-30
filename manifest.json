@@ -5,7 +5,7 @@
   "license": "CC0-1.0",
   "source": "Grab3D (https://grab3d.com) \u2014 CC0, no attribution required",
   "notes": "Phone-ready decimations (~24k triangles, 1024px base color / 512px normal+roughness). Every model is rigged: Grab3D rigged set keeps its skeleton + clips; dinosaurs/ocean/pirate models were auto-rigged in-repo (tools/rig_static.py) with procedural clips. Pull any model by its pullUrl or relative file path.",
-  "count": 70,
+  "count": 79,
   "totalBytes": 110143644,
   "models": [
     {
@@ -2827,6 +2827,329 @@
       "decimation": "meshopt-simplify",
       "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/tropical-island.glb",
       "rigging": "auto-rigged in-repo (tools/rig_static.py): skeleton + region-masked smoothed weights + procedural clips"
+    },
+    {
+      "slug": "mint-allosaurus",
+      "name": "Allosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-allosaurus.glb",
+      "thumb": "thumbs/mint-allosaurus.webp",
+      "bytes": 1714788,
+      "sha256": "be73472e4ed6a02161ba86ad5ede574b8640e228d38be5c303822fd96a345775",
+      "triangles": 17115,
+      "vertices": 15705,
+      "sourceTriangles": 17115,
+      "rigged": true,
+      "joints": 24,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        1.569,
+        1.701,
+        1.899
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/allosaurus.glb",
+      "sourceBytes": 1714788,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-allosaurus.glb"
+    },
+    {
+      "slug": "mint-ankylosaurus",
+      "name": "Ankylosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-ankylosaurus.glb",
+      "thumb": "thumbs/mint-ankylosaurus.webp",
+      "bytes": 1770328,
+      "sha256": "54c5aec7360f1655356b85769b57a46c239fb6ce112cf4fb943e4d3ac8311b96",
+      "triangles": 19290,
+      "vertices": 16670,
+      "sourceTriangles": 19290,
+      "rigged": true,
+      "joints": 21,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.87,
+        1.062,
+        1.902
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/ankylosaurus.glb",
+      "sourceBytes": 1770328,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-ankylosaurus.glb"
+    },
+    {
+      "slug": "mint-brachiosaurus",
+      "name": "Brachiosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-brachiosaurus.glb",
+      "thumb": "thumbs/mint-brachiosaurus.webp",
+      "bytes": 1361500,
+      "sha256": "a788ca6bf983752a39d1f8b17ac773463efa7b8c1d1be82fb3fb97b8e3afeefc",
+      "triangles": 19008,
+      "vertices": 13034,
+      "sourceTriangles": 19008,
+      "rigged": true,
+      "joints": 25,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.454,
+        1.895,
+        1.822
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/brachiosaurus.glb",
+      "sourceBytes": 1361500,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-brachiosaurus.glb"
+    },
+    {
+      "slug": "mint-parasaurolophus",
+      "name": "Parasaurolophus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-parasaurolophus.glb",
+      "thumb": "thumbs/mint-parasaurolophus.webp",
+      "bytes": 1265016,
+      "sha256": "7c0428414e41515afebf7b767a526079a50a7aa9f62f149b8670de8c51ec8a13",
+      "triangles": 19202,
+      "vertices": 13187,
+      "sourceTriangles": 19202,
+      "rigged": true,
+      "joints": 24,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.611,
+        1.638,
+        1.902
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/parasaurolophus.glb",
+      "sourceBytes": 1265016,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-parasaurolophus.glb"
+    },
+    {
+      "slug": "mint-spinosaurus",
+      "name": "Spinosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-spinosaurus.glb",
+      "thumb": "thumbs/mint-spinosaurus.webp",
+      "bytes": 1480624,
+      "sha256": "cd6cd7aae2d35cfe2c9ff33ba9220ed625dc9bc83742c2f9282ebbb22bab238c",
+      "triangles": 19962,
+      "vertices": 14753,
+      "sourceTriangles": 19962,
+      "rigged": true,
+      "joints": 24,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.755,
+        1.273,
+        1.893
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/spinosaurus.glb",
+      "sourceBytes": 1480624,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-spinosaurus.glb"
+    },
+    {
+      "slug": "mint-stegosaurus",
+      "name": "Stegosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-stegosaurus.glb",
+      "thumb": "thumbs/mint-stegosaurus.webp",
+      "bytes": 1591684,
+      "sha256": "3a2355bf2f096a83324898c0cd3b506010611f7adc798f67155673055c4e30b1",
+      "triangles": 19226,
+      "vertices": 15524,
+      "sourceTriangles": 19226,
+      "rigged": true,
+      "joints": 22,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.652,
+        1.135,
+        1.903
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/stegosaurus.glb",
+      "sourceBytes": 1591684,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-stegosaurus.glb"
+    },
+    {
+      "slug": "mint-triceratops",
+      "name": "Triceratops (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-triceratops.glb",
+      "thumb": "thumbs/mint-triceratops.webp",
+      "bytes": 1726648,
+      "sha256": "7e1d93fd4adb10266da26e72e70af5235102e0cec4ec9082d570dc5dffb446bd",
+      "triangles": 19844,
+      "vertices": 15211,
+      "sourceTriangles": 19844,
+      "rigged": true,
+      "joints": 21,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.732,
+        1.312,
+        1.909
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/triceratops.glb",
+      "sourceBytes": 1726648,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-triceratops.glb"
+    },
+    {
+      "slug": "mint-tyrannosaurus",
+      "name": "Tyrannosaurus (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-tyrannosaurus.glb",
+      "thumb": "thumbs/mint-tyrannosaurus.webp",
+      "bytes": 470888,
+      "sha256": "a779d794b58123d80041806bcaeb714ce2097b332bfb6adb67a24e6a97330160",
+      "triangles": 2656,
+      "vertices": 4950,
+      "sourceTriangles": 2656,
+      "rigged": true,
+      "joints": 52,
+      "animations": [
+        "Walk",
+        "Idle",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        2.1,
+        4.407,
+        9.526
+      ],
+      "license": "CC-BY-3.0",
+      "sourcePage": "https://www.blendswap.com/blends/view/87231",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/tyrannosaurus.glb",
+      "sourceBytes": 470888,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "BlendSwap \"low-poly t-rex\" #87231, CC BY 3.0 Fan Art / non-commercial; converted .blend to GLB, Walk/Idle authored, Roar appended."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-tyrannosaurus.glb"
+    },
+    {
+      "slug": "mint-velociraptor",
+      "name": "Velociraptor (Mint, rigged)",
+      "group": "dinosaurs",
+      "category": "creatures",
+      "file": "models/mint-velociraptor.glb",
+      "thumb": "thumbs/mint-velociraptor.webp",
+      "bytes": 1553584,
+      "sha256": "df21b8df2ec1ba42ff7523c97d611d94f65a279357fd565cb6cd003481c3059b",
+      "triangles": 19186,
+      "vertices": 13285,
+      "sourceTriangles": 19186,
+      "rigged": true,
+      "joints": 24,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Roar"
+      ],
+      "dimensionsMeters": [
+        0.56,
+        1.257,
+        1.903
+      ],
+      "license": "CC0-1.0",
+      "sourcePage": "https://mint.gg/free-3d-dinosaur-models",
+      "sourceFile": "https://sabertoothlyon.github.io/dinosaur-game-mint/models/velociraptor.glb",
+      "sourceBytes": 1553584,
+      "origin": {
+        "method": "auto-rigged",
+        "detail": "Mint.gg CC0 static mesh, auto-rigged in pure Python (jaw bone, region-masked weights) with procedural Idle/Walk/Run/Roar clips for dinosaur-game-mint."
+      },
+      "decimation": "none (1024px textures)",
+      "pullUrl": "https://sabertoothlyon.github.io/rigged-models/models/mint-velociraptor.glb"
     }
   ]
 }
