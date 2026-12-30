@@ -6,19 +6,24 @@ normal+roughness textures, so other repos can pull them straight in.
 
 **Live viewer:** https://sabertoothlyon.github.io/rigged-models/
 
-## What's inside (70 models, ~90 MB total)
+## What's inside (70 models, ~105 MB total, all rigged)
 
 | Group | Count | Notes |
 | --- | ---: | --- |
 | Animals | 15 | Rigged, 5 clips each — Arabian horse, wild boar, wolf, jaguar, snow leopard, grizzly, hyena, deer, camel, otter, Labrador, dachshund, hamster, Maine Coon, alpaca |
 | Characters | 11 | Rigged walk/run — jungle explorer, fisherman, hooded rogue, dwarf, dragonkin, Krampus, yeti, troll, space marine, chef, medieval villager |
-| Dinosaurs | 8 | Static — realistic T. rex, velociraptor, triceratops, stegosaurus, brachiosaurus, spinosaurus, pterodactyl, plesiosaur |
-| Hawaiian Ocean | 14 | Static — humpback, dolphin, sea turtle (honu), great white, octopus, jellyfish, clownfish, crab, lobster, seal, kraken, corals |
-| Pirate | 22 | Pirate captain + skeleton warrior rigged; ships, hideout, treasure, cannon, cutlass, wheel, anchor, compass, map, rum barrel, parrot, tropical island, palm, lighthouse static |
+| Dinosaurs | 8 | Auto-rigged in-repo, idle/walk/run/roar (plesiosaur swim) — realistic T. rex, velociraptor, triceratops, stegosaurus, brachiosaurus, spinosaurus, pterodactyl, plesiosaur |
+| Hawaiian Ocean | 14 | Auto-rigged in-repo, swim/pulse/snap/sway clips — humpback, dolphin, sea turtle (honu), great white, octopus, jellyfish, clownfish, crab, lobster, seal, kraken, corals |
+| Pirate | 22 | Pirate captain + skeleton warrior rigged; parrot auto-rigged (idle/walk/fly/squawk); ships, hideout, treasure, cannon, cutlass, wheel, anchor, compass, map, rum barrel, tropical island, palm, lighthouse have functional prop rigs (sail/bob, open, fire, swing, steer, beacon, curl, sway…) |
 
-28 models are rigged (skeleton + animation clips preserved through
-decimation); the rest are static props/creatures — Grab3D does not offer
-rigged variants of the dinosaurs or ocean animals.
+All 70 models are rigged. 28 keep their Grab3D skeleton + clips through
+decimation; the other 42 (dinosaurs, ocean animals, corals, parrot, and
+pirate props — Grab3D offers no rigged variants of these) were auto-rigged
+in-repo with [`tools/rig_static.py`](tools/rig_static.py): per-body-plan
+skeletons placed from measured proportions, region-masked smoothed skin
+weights, and procedural clips (idle/walk/run/roar, swim, fly, snap, sail,
+open, fire, …). Forward is +Z, up is +Y. Manifest entries for these carry
+a `rigging` field.
 
 ## Pull a model into another project
 
