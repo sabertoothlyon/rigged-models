@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rigged Models Showcase — procedural rigs, Blender armature &amp; the 79-model library</title>
+<meta name="description" content="Gallery of Andy's rigged and procedural models: prehistoric showcase, 18 flora-test animals, Paleo Seas swimmers, a Blender 20-bone raptor GLB, Kualoa herds, and the 79-model rigged GLB library.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#17211a;font-family:system-ui,-apple-system,sans-serif}
+header{padding:18px 16px 8px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:clamp(24px,5vw,38px);line-height:1.05}
+.sub{color:#46554a;margin:8px 0 0;max-width:72ch;line-height:1.45}
+a{color:#0b6e4f}
+#viewer{position:relative;max-width:1100px;margin:14px auto 0;padding:0 16px}
+#stage{position:relative;height:min(52dvh,430px);background:#dfe9e2;border:1px solid #c8d4ca;border-radius:14px;overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#vlabel{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);padding:6px 10px;border-radius:999px;font-size:13px}
+#menuBtn{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid #b9c8bc;background:#fff;font-size:19px;cursor:pointer}
+#vctl{position:absolute;top:60px;right:10px;display:none;flex-direction:column;gap:6px;background:rgba(255,255,255,.94);border:1px solid #c8d4ca;border-radius:12px;padding:10px}
+#vctl.open{display:flex}
+#vctl button{border:1px solid #b9c8bc;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer;text-align:left}
+#vctl button.on{background:#17211a;color:#fff}
+.tools{position:sticky;top:0;z-index:5;background:rgba(244,246,243,.94);backdrop-filter:blur(6px);padding:10px 16px;max-width:1100px;margin:auto}
+#q{width:100%;padding:11px 14px;border:1px solid #b9c8bc;border-radius:999px;font:inherit;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid #b9c8bc;background:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:#17211a;color:#fff;border-color:#17211a}
+main{max-width:1100px;margin:auto;padding:6px 16px 40px}
+#count{color:#46554a;font-size:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #d8e0d9;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dfe9e2}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h2{margin:0;font-size:18px;line-height:1.15}
+.meta{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5b6d5f}
+.rig{font-size:13px;background:#eef4ee;border-radius:8px;padding:6px 8px}
+.note{font-size:14px;line-height:1.4;color:#334239;margin:0}
+details{font-size:13px}summary{cursor:pointer;color:#0b6e4f;font-weight:600;padding:4px 0}
+.terms{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.terms li{display:flex;gap:6px;align-items:baseline}
+.st{font-weight:700;width:14px;text-align:center;flex:none}
+.applied{color:#0b6e4f}.partial{color:#b26a00}.skipped{color:#9aa79d}
+.open{margin-top:auto;padding-top:6px;font-weight:600}
+footer{max-width:1100px;margin:auto;padding:0 16px 36px;color:#46554a;font-size:14px;line-height:1.5}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card h2{font-size:15px}.note{display:none}.terms{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<h1>Rigged Models Showcase</h1>
+<p class="sub">Every rigged / procedural model family in one gallery: the prehistoric showcase, 18 flora-test animals,
+Paleo Seas swimmers, a Blender-armature raptor you can spin below, Kualoa's instanced herds — plus the
+<a href="./">79-model rigged GLB library</a> other projects pull from. Each card lists its rig type and an honest
+15-term animation checklist (✓ applied · ◐ partial · — skipped).</p>
+</header>
+
+<section id="viewer" aria-label="Blender raptor viewer">
+<div id="stage">
+<div id="vlabel">Blender raptor — 20-bone armature · drag to orbit</div>
+<button id="menuBtn" aria-label="Viewer controls" aria-expanded="false">☰</button>
+<div id="vctl">
+<button id="playBtn" class="on">⏸ Pause animation</button>
+<button id="spinBtn" class="on">⟳ Turntable on</button>
+<button id="wireBtn">◇ Wireframe</button>
+<a href="assets/blender-raptor.glb" download>⬇ blender-raptor.glb (234 KB)</a>
+</div>
+</div>
+</section>
+
+<div class="tools">
+<input id="q" type="search" placeholder="Search models, groups, rig types…" aria-label="Search models">
+<div class="chips" id="chips"></div>
+</div>
+
+<main>
+<p id="count"></p>
+<div class="grid" id="grid"></div>
+</main>
+
+<footer>
+<p><b>How to read the checklists:</b> the 15 terms are the animation vocabulary Andy asked to have applied across
+these builds. “Applied” means the live build actually does it; “partial” means a simplified or baked version;
+“skipped” means it honestly isn't there (no physics engine, no feet to lock, and so on).</p>
+<p><a href="./">← 79-model rigged GLB library</a> · <a href="https://github.com/sabertoothlyon/rigged-models">GitHub repo</a> ·
+<a href="https://sabertoothlyon.github.io/portfolio/">Portfolio</a></p>
+</footer>
+
+<script>
+const TERMS=["Foot locking","Stride warping","Duty factor","Counter-rotation","Overlapping action","Kinetic chain","Additive lean","Surface-normal alignment","Anticipation","Hang time","Landing recovery","Inertialization","Motion warping","Hand IK","Active ragdoll"];
+// status strings: a=applied p=partial s=skipped, one char per term above
+const GROUPS={
+ prehistoric:{label:"Prehistoric showcase",rig:"Procedural IK / code-driven pivots",img:"images/prehistoric.jpg",
+  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"ppppppppsssssss",
+  note:"Idle life only — breathing, head/tail sway. The raptor below carries the full locomotion set."},
+ raptor:{label:"Prehistoric showcase",rig:"Procedural IK — foot-locked gait + pounce",img:"images/raptor.jpg",
+  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"aaaaaaaaaaaaaps",
+  note:"Patrols with planted-foot IK, knee/ankle/elbow pivots and a pounce: anticipation crouch, hang time, motion-warped landing on the ring. Claw IK is partial; no physics, so no active ragdoll."},
+ flora:{label:"Flora-test wildlife",rig:"Procedural locomotion — no skeleton, code gaits",img:"images/flora.jpg",
+  url:"https://sabertoothlyon.github.io/windward-oahu-flora-test/",terms:"aaaaaaaaaaaaass",
+  note:"13 of 15 terms live in the gait solver. Hand IK skipped (no hands), active ragdoll skipped (no physics)."},
+ paleo:{label:"Paleo Seas",rig:"Boids + spine undulation (shader/body wave)",img:"images/paleo.jpg",
+  url:"https://sabertoothlyon.github.io/aquarium/",terms:"ssspaapssssp sss".replace(/ /g,""),
+  note:"Swimming is a travelling body wave with banking turns; pods/schools steer as boids. No feet, so most ground terms don't apply."},
+ blender:{label:"Blender proof",rig:"Blender armature — 20 bones, baked action",img:"images/blender.jpg",
+  url:"#viewer",terms:"appaaapaaapspss",
+  note:"Primitive low-poly raptor rigged and animated in Blender headless, exported to GLB — the viewer at the top of this page. Proof of pipeline, not sculpt quality."},
+ kualoa:{label:"Kualoa herds",rig:"VAT-style instanced — vertex-shader graze/breathe",img:"images/kualoa.jpg",
+  url:"https://sabertoothlyon.github.io/kualoadrive/",terms:"ssspppsssssspss",
+  note:"One instanced draw call per herd type; graze head-bob and breathing run in the vertex shader with per-animal phase. Pig/hen types are defined but not instanced; Kualoa wildlife reuses the flora-test rigs."},
+ library:{label:"Rigged GLB library",rig:"Skinned GLB skeletons + baked clips",img:"images/library.jpg",
+  url:"./",terms:"sppaappppsppsss",
+  note:"79 phone-ready models (~24k tris) with idle/walk/run/roar/swim/fly clips and a manifest of pull URLs for other projects."}
+};
+const MODELS=[
+ ["Velociraptor","raptor"],["Allosaurus","prehistoric"],["Spinosaurus","prehistoric"],["Parasaurolophus","prehistoric"],
+ ["Brachiosaurus","prehistoric"],["Triceratops","prehistoric"],["Stegosaurus","prehistoric"],["Ankylosaurus","prehistoric"],
+ ["ʻIwa (Great Frigatebird)","flora"],["Koaʻe Kea (White-tailed Tropicbird)","flora"],["Manu-o-Kū (White Fairy Tern)","flora"],
+ ["Pueo (Hawaiian Short-eared Owl)","flora"],["ʻŌpeʻapeʻa (Hawaiian Hoary Bat)","flora"],["ʻApapane","flora"],
+ ["Oʻahu ʻElepaio","flora"],["Aeʻo (Hawaiian Stilt)","flora"],["ʻAlae ʻUla (Hawaiian Gallinule)","flora"],
+ ["ʻAukuʻu (Black-crowned Night Heron)","flora"],["Honu (Hawaiian Green Sea Turtle)","flora"],
+ ["Kōlea (Pacific Golden Plover)","flora"],["Red-crested Cardinal","flora"],["Mynah","flora"],
+ ["Moa (Feral Chicken)","flora"],["Puaʻa (Feral Pig)","flora"],["Small Indian Mongoose","flora"],["Gold Dust Day Gecko","flora"],
+ ["Mosasaurus","paleo"],["Megalodon","paleo"],["Spinosaurus (swimming)","paleo"],["Plesiosaurus","paleo"],
+ ["Ichthyosaurus (pods)","paleo"],["Anomalocaris","paleo"],["Ammonite","paleo"],["Orthocone","paleo"],
+ ["Trilobite (instanced bed)","paleo"],["Jawless fish (school)","paleo"],["Jellyfish","paleo"],
+ ["Blender Raptor (GLB)","blender"],
+ ["Brown cow herd","kualoa"],["Pied cow herd","kualoa"],["Sheep flock","kualoa"],
+ ["79-model library (animals · characters · dinosaurs · ocean · pirate)","library"]
+];
+const grid=document.getElementById('grid'),count=document.getElementById('count'),q=document.getElementById('q');
+const sym={a:['✓','applied'],p:['◐','partial'],s:['—','skipped']};
+let filter='all';
+const chipDefs=[['all','All'],['prehistoric','Prehistoric'],['flora','Flora wildlife'],['paleo','Paleo Seas'],
+ ['blender','Blender'],['kualoa','Kualoa herds'],['library','GLB library'],
+ ['ik','Procedural IK'],['armature','Armature / skinned'],['vat','VAT instanced'],['boids','Boids + undulation']];
+const chips=document.getElementById('chips');
+chipDefs.forEach(([id,label])=>{const b=document.createElement('button');b.className='chip'+(id==='all'?' on':'');
+ b.textContent=label;b.onclick=()=>{filter=id;[...chips.children].forEach(c=>c.classList.toggle('on',c===b));render()};chips.appendChild(b)});
+function rigKey(g){return {prehistoric:'ik',raptor:'ik',flora:'ik',paleo:'boids',blender:'armature',kualoa:'vat',library:'armature'}[g]}
+function render(){
+ const needle=q.value.trim().toLowerCase();let shown=0;grid.innerHTML='';
+ for(const [name,g] of MODELS){
+  const G=GROUPS[g];
+  if(filter!=='all'&&filter!==g&&!(filter==='prehistoric'&&g==='raptor')&&filter!==rigKey(g))continue;
+  const hay=(name+' '+G.label+' '+G.rig).toLowerCase();
+  if(needle&&!hay.includes(needle))continue;
+  shown++;
+  const applied=[...G.terms].filter(c=>c==='a').length,partial=[...G.terms].filter(c=>c==='p').length;
+  const card=document.createElement('article');card.className='card';
+  card.innerHTML=`<img loading="lazy" src="${G.img}" alt="${G.label} screenshot">
+   <div class="body"><div class="meta">${G.label}</div><h2>${name}</h2>
+   <div class="rig">${G.rig}</div><p class="note">${G.note}</p>
+   <details><summary>Animation terms — ${applied} applied · ${partial} partial · ${15-applied-partial} skipped</summary>
+   <ul class="terms">${TERMS.map((t,i)=>{const[s,cls]=sym[G.terms[i]];return `<li><span class="st ${cls}">${s}</span>${t}</li>`}).join('')}</ul></details>
+   <a class="open" href="${G.url}">${g==='blender'?'Spin it above ↑':'Open live build ↗'}</a></div>`;
+  grid.appendChild(card);
+ }
+ count.textContent=`${shown} of ${MODELS.length} showcase cards (the library card alone holds 79 rigged GLBs)`;
+}
+q.addEventListener('input',render);render();
+</script>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const stage=document.getElementById('stage'),label=document.getElementById('vlabel');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe9e2);
+const camera=new THREE.PerspectiveCamera(42,1,.01,100);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8aa58d,1.2));
+const sun=new THREE.DirectionalLight(0xfff2d8,2.2);sun.position.set(4,7,5);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(3.4,40),new THREE.MeshStandardMaterial({color:0xc9d8cb,roughness:1}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+let mixer=null,playing=true,spin=true,wire=false,model=null;
+let yaw=.7,pitch=.32,dist=6.2;
+function place(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist+1,Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(0,1,0)}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();place();
+new GLTFLoader().load('assets/blender-raptor.glb',g=>{
+ model=g.scene;
+ const box=new THREE.Box3().setFromObject(model),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+ const k=3.4/Math.max(s.x,s.y,s.z);model.scale.setScalar(k);
+ model.position.set(-c.x*k,-box.min.y*k,-c.z*k);
+ scene.add(model);
+ if(g.animations.length){mixer=new THREE.AnimationMixer(model);
+  g.animations.forEach(a=>mixer.clipAction(a).play());
+  label.textContent=`Blender raptor — 20-bone armature · ${g.animations.length} baked action · drag to orbit`;}
+},undefined,e=>{label.textContent='GLB failed to load — screenshot card below still works.';console.error(e)});
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(.05,Math.min(1.2,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];place()});
+stage.addEventListener('pointerup',()=>drag=null);
+stage.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3,Math.min(11,dist+e.deltaY*.01));place()},{passive:false});
+const menu=document.getElementById('menuBtn'),ctl=document.getElementById('vctl');
+menu.onclick=()=>{const open=ctl.classList.toggle('open');menu.setAttribute('aria-expanded',open)};
+const playBtn=document.getElementById('playBtn'),spinBtn=document.getElementById('spinBtn'),wireBtn=document.getElementById('wireBtn');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause animation':'▶ Play animation';playBtn.classList.toggle('on',playing)};
+spinBtn.onclick=()=>{spin=!spin;spinBtn.textContent=spin?'⟳ Turntable on':'⟳ Turntable off';spinBtn.classList.toggle('on',spin)};
+wireBtn.onclick=()=>{wire=!wire;wireBtn.classList.toggle('on',wire);
+ if(model)model.traverse(o=>{if(o.isMesh)o.material.wireframe=wire})};
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{const dt=clock.getDelta();
+ if(mixer&&playing)mixer.update(dt);
+ if(spin&&!drag){yaw+=dt*.45;place()}
+ renderer.render(scene,camera)});
+window.__showcase={get ready(){return !!model},get playing(){return playing}};
+</script>
+</body></html>
