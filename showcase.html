@@ -85,9 +85,15 @@ these builds. “Applied” means the live build actually does it; “partial”
 const TERMS=["Foot locking","Stride warping","Duty factor","Counter-rotation","Overlapping action","Kinetic chain","Additive lean","Surface-normal alignment","Anticipation","Hang time","Landing recovery","Inertialization","Motion warping","Hand IK","Active ragdoll"];
 // status strings: a=applied p=partial s=skipped, one char per term above
 const GROUPS={
- prehistoric:{label:"Prehistoric showcase",rig:"Procedural IK / code-driven pivots",img:"images/prehistoric.jpg",
-  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"ppppppppsssssss",
-  note:"Idle life only — breathing, head/tail sway. The raptor below carries the full locomotion set."},
+ prehistoric:{label:"Prehistoric showcase",rig:"Procedural IK — foot-locked patrol gait + leap action",img:"images/prehistoric.jpg",
+  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"aaaaaaaaaaaaaps",
+  note:"Patrols a short ellipse with planted-foot IK (skate 0), stride/duty-factor warping, pelvis/chest counter-rotation, additive lean, overlapping springs, a pelvis-to-head/tail kinetic chain, surface-normal feet (flat clearing, so alignment ≈0) and inertialized transitions; its action adds anticipation, hang time, landing recovery and a motion-warped target. Hand/claw IK partial; no physics, so no active ragdoll."},
+ triceratops:{label:"Prehistoric showcase",rig:"Procedural IK — foot-locked patrol gait + charge",img:"images/prehistoric.jpg",
+  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"aaapaaaaaaaaass",
+  note:"Patrols with planted-foot IK (skate 0), lateral-sequence quadruped gait, stride/duty-factor warping, additive lean, overlapping springs, kinetic chain, surface-normal feet (flat clearing, so alignment ≈0) and inertialized transitions; the charge adds pawing anticipation, suspension hang time, landing recovery and a motion-warped target. Counter-rotation partial (whole-body sway against head/tail); no hands, no active ragdoll."},
+ prehistoricQuad:{label:"Prehistoric showcase",rig:"Procedural IK — foot-locked patrol gait + in-place display",img:"images/prehistoric.jpg",
+  url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"aaapaaaaasaasss",
+  note:"Patrols with planted-foot IK (skate 0), lateral-sequence quadruped gait, stride/duty-factor warping, additive lean, overlapping springs, kinetic chain, surface-normal feet (flat clearing, so alignment ≈0) and inertialized transitions; tail/club/neck displays run anticipation wind-up into landing-recovery settle with feet locked — hang time and motion warping skipped. Counter-rotation partial (whole-body sway against head/tail); no hands, no active ragdoll."},
  raptor:{label:"Prehistoric showcase",rig:"Procedural IK — foot-locked gait + pounce",img:"images/raptor.jpg",
   url:"https://sabertoothlyon.github.io/lowpoly-prehistoric-realistic/",terms:"aaaaaaaaaaaaaps",
   note:"Patrols with planted-foot IK, knee/ankle/elbow pivots and a pounce: anticipation crouch, hang time, motion-warped landing on the ring. Claw IK is partial; no physics, so no active ragdoll."},
@@ -95,21 +101,21 @@ const GROUPS={
   url:"https://sabertoothlyon.github.io/windward-oahu-flora-test/",terms:"aaaaaaaaaaaaass",
   note:"13 of 15 terms live in the gait solver. Hand IK skipped (no hands), active ragdoll skipped (no physics)."},
  paleo:{label:"Paleo Seas",rig:"Boids + spine undulation (shader/body wave)",img:"images/paleo.jpg",
-  url:"https://sabertoothlyon.github.io/aquarium/",terms:"ssspaapssssp sss".replace(/ /g,""),
-  note:"Swimming is a travelling body wave with banking turns; pods/schools steer as boids. No feet, so most ground terms don't apply."},
+  url:"https://sabertoothlyon.github.io/aquarium/",terms:"sppaaaapassasss",
+  note:"Heads counter-rotate against the travelling body wave so the gaze stays level; jaw/fluke/fin/limb motion runs on overlapping springs; banking additive lean into turns; the carcass feed coils in anticipation, then surges with an inertialized state blend. The trilobite bed adds a gait bob/rock and surface-normal pitch/roll on the seabed — stride, duty factor and surface alignment are partial group-wide (only the trilobites touch ground, and there are no feet to lock)."},
  blender:{label:"Blender proof",rig:"Blender armature — 20 bones, baked action",img:"images/blender.jpg",
   url:"#viewer",terms:"appaaapaaapspss",
   note:"Primitive low-poly raptor rigged and animated in Blender headless, exported to GLB — the viewer at the top of this page. Proof of pipeline, not sculpt quality."},
  kualoa:{label:"Kualoa herds",rig:"VAT-style instanced — vertex-shader graze/breathe",img:"images/kualoa.jpg",
-  url:"https://sabertoothlyon.github.io/kualoadrive/",terms:"ssspppsssssspss",
-  note:"One instanced draw call per herd type; graze head-bob and breathing run in the vertex shader with per-animal phase. Pig/hen types are defined but not instanced; Kualoa wildlife reuses the flora-test rigs."},
+  url:"https://sabertoothlyon.github.io/kualoadrive/",terms:"sssppppsssspsss",
+  note:"One instanced draw call per herd type; the vertex shader grazes with hips counter-pitching against the head drop, a lagged side-to-side weight shift (additive lean), tail/rump sway trailing the graze cycle, and breathing, all with per-animal phase — partial across the board, shader-baked rather than skeletal. Pig/hen types are defined but not instanced; Kualoa wildlife reuses the flora-test rigs."},
  library:{label:"Rigged GLB library",rig:"Skinned GLB skeletons + baked clips",img:"images/library.jpg",
   url:"./",terms:"sppaappppsppsss",
   note:"79 phone-ready models (~24k tris) with idle/walk/run/roar/swim/fly clips and a manifest of pull URLs for other projects."}
 };
 const MODELS=[
  ["Velociraptor","raptor"],["Allosaurus","prehistoric"],["Spinosaurus","prehistoric"],["Parasaurolophus","prehistoric"],
- ["Brachiosaurus","prehistoric"],["Triceratops","prehistoric"],["Stegosaurus","prehistoric"],["Ankylosaurus","prehistoric"],
+ ["Brachiosaurus","prehistoricQuad"],["Triceratops","triceratops"],["Stegosaurus","prehistoricQuad"],["Ankylosaurus","prehistoricQuad"],
  ["ʻIwa (Great Frigatebird)","flora"],["Koaʻe Kea (White-tailed Tropicbird)","flora"],["Manu-o-Kū (White Fairy Tern)","flora"],
  ["Pueo (Hawaiian Short-eared Owl)","flora"],["ʻŌpeʻapeʻa (Hawaiian Hoary Bat)","flora"],["ʻApapane","flora"],
  ["Oʻahu ʻElepaio","flora"],["Aeʻo (Hawaiian Stilt)","flora"],["ʻAlae ʻUla (Hawaiian Gallinule)","flora"],
@@ -132,12 +138,12 @@ const chipDefs=[['all','All'],['prehistoric','Prehistoric'],['flora','Flora wild
 const chips=document.getElementById('chips');
 chipDefs.forEach(([id,label])=>{const b=document.createElement('button');b.className='chip'+(id==='all'?' on':'');
  b.textContent=label;b.onclick=()=>{filter=id;[...chips.children].forEach(c=>c.classList.toggle('on',c===b));render()};chips.appendChild(b)});
-function rigKey(g){return {prehistoric:'ik',raptor:'ik',flora:'ik',paleo:'boids',blender:'armature',kualoa:'vat',library:'armature'}[g]}
+function rigKey(g){return {prehistoric:'ik',triceratops:'ik',prehistoricQuad:'ik',raptor:'ik',flora:'ik',paleo:'boids',blender:'armature',kualoa:'vat',library:'armature'}[g]}
 function render(){
  const needle=q.value.trim().toLowerCase();let shown=0;grid.innerHTML='';
  for(const [name,g] of MODELS){
   const G=GROUPS[g];
-  if(filter!=='all'&&filter!==g&&!(filter==='prehistoric'&&g==='raptor')&&filter!==rigKey(g))continue;
+  if(filter!=='all'&&filter!==g&&!(filter==='prehistoric'&&(g==='raptor'||g==='triceratops'||g.startsWith('prehistoric')))&&filter!==rigKey(g))continue;
   const hay=(name+' '+G.label+' '+G.rig).toLowerCase();
   if(needle&&!hay.includes(needle))continue;
   shown++;
